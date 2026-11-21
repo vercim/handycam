@@ -21,6 +21,7 @@ public class HandycamConfig {
     private static HandycamConfig instance;
 
     public int configVersion = 0;
+    public volatile boolean telemetryEnabled = false;
 
     public boolean advancedSettings          = false;
     public boolean effectsEnabled            = true;
