@@ -42,6 +42,12 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.masterIntensity = denorm(v, 1.6f))
             .build());
 
+        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.telemetry_enabled"), cfg.telemetryEnabled)
+            .setDefaultValue(true)
+            .setTooltip(Component.translatable("handycam.config.telemetry_enabled.tooltip"))
+            .setSaveConsumer(v -> cfg.telemetryEnabled = v)
+            .build());
+
         ConfigCategory advancedCategory = builder.getOrCreateCategory(Component.translatable("handycam.config.category.advanced"));
 
         advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.disable_in_creative_flight"), cfg.disableInCreativeFlight)
