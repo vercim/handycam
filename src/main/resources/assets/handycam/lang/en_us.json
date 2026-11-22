@@ -34,7 +34,7 @@
   "handycam.config.hide_hands": "Hide Hands and Items",
   "handycam.config.hide_hands.tooltip": "Hides hands and held items in first person.",
   "handycam.config.telemetry_enabled": "Telemetry",
-  "handycam.config.telemetry_enabled.tooltip": "Send weekly reports with version information and camera settings",
+  "handycam.config.telemetry_enabled.tooltip": "Send weekly reports with version information, global intensity, and experimental effect settings",
   "handycam.config.global_intensity": "Global Intensity",
   "handycam.config.global_intensity.tooltip": "Scales camera motion and crosshair drift together.",
   "handycam.config.advanced_settings": "Advanced Settings",
