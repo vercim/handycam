@@ -90,6 +90,8 @@ Select the active target (any target from the matrix; this rewrites the sources 
 
 ### Test telemetry locally
 
+A packaged JAR uses the HTTPS endpoint supplied by `-PtelemetrikaEndpoint` when it was built. Without that property the JAR has an empty endpoint and skips delivery unless you set a JVM override, even when Handycam's **General → Telemetry** setting is enabled.
+
 Gradle dev clients send telemetry only when `-PtelemetryEndpoint` is supplied and the Handycam **General → Telemetry** setting is enabled. In Telemetrika's `worker/` directory, set `POSTHOG_PROJECT_TOKEN` and `POSTHOG_REGION` in the ignored `.dev.vars` file. Start the HTTPS Worker in a separate terminal. The `dev` script makes the Worker omit `authorized` from outgoing events. [Receiver setup](https://github.com/vercim/telemetrika-lib/blob/main/worker/README.md)
 
 #### Windows (PowerShell)
@@ -137,9 +139,11 @@ The game JVM must trust the receiver certificate. For a self-signed certificate,
 
 If a valid snapshot returns HTTP `503` with `analytics_unavailable`, check the PostHog token and region in the local Worker configuration.
 
-For a specific target, replace `runActiveClient` with `:<target>:runClient`. To test a packaged JAR, use a clean launcher profile and add `-Dhandycam.telemetry.endpoint=https://127.0.0.1:8787/v1/snapshots` to its JVM arguments. The override applies to that launch. It uses `config/handycam-telemetry-test/telemetrika/` for the installation ID and delivery timestamps. The packaged endpoint uses the state under `config/telemetrika/`.
+For a specific target, replace `runActiveClient` with `:<target>:runClient`.
 
-In the enabled profile, wait at the main menu for Telemetrika to record `last_success` in its state file. Find `telemetrika_snapshot` in the PostHog project's event stream by the file's `installation_id`. Production charts filter for `authorized: true`, so the local event is visible in the event stream. Check the loader, versions, Global Intensity, experimental settings, and absence of `authorized`. Relaunch with that profile and check that a second snapshot is held until the seven-day interval expires. In a separate fresh profile, set `"telemetryEnabled": false` in `config/handycam.json` before launch and verify that no Telemetrika state directory is created.
+For a packaged JAR, use a clean launcher profile. Add `-Dhandycam.telemetry.endpoint=https://127.0.0.1:8787/v1/snapshots` to its JVM arguments to test an existing JAR. This override uses `config/handycam-telemetry-test/telemetrika/` for the installation ID and delivery timestamps. To test the embedded endpoint path, build with `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` and launch without the endpoint override. This uses `config/telemetrika/`. With a self-signed certificate, add `-Djavax.net.ssl.trustStore=/absolute/path/to/game-cacerts` to the launcher's JVM arguments in either case.
+
+In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `Handycam telemetry snapshot collected` followed by `Handycam telemetry snapshot sent (HTTP 204)`. Telemetrika records `last_success` in its state file after delivery. Find `telemetrika_snapshot` in the PostHog project's event stream by the file's `installation_id`. Production charts filter for `authorized: true`, so the local event is visible in the event stream. Check the loader, versions, Global Intensity, experimental settings, and absence of `authorized`. Relaunch with that profile and check that a second snapshot is held until the seven-day interval expires. In a separate fresh profile, set `"telemetryEnabled": false` in `config/handycam.json` before launch and verify that no Telemetrika state directory is created.
 
 ### Tasks
 
@@ -220,7 +224,15 @@ Use a clean client profile each time.
 ## Release
 
 1. Update `mod_version` in `gradle.properties` and add its section to `CHANGELOG.md`.
-2. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Pass the same value as `-PtelemetrikaEndpoint=URL` when running `clean buildAndCollect` locally. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
+2. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. To collect JARs with this endpoint locally, run one of these commands. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
+
+   ```powershell
+   .\gradlew.bat buildAndCollect '-PtelemetrikaEndpoint=https://telemetrika-receiver.vercim.workers.dev/v1/snapshots'
+   ```
+
+   ```bash
+   ./gradlew buildAndCollect -PtelemetrikaEndpoint=https://telemetrika-receiver.vercim.workers.dev/v1/snapshots
+   ```
 3. Create and push the matching `v<mod_version>` tag.
 
    ```bash

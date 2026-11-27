@@ -1,6 +1,7 @@
 package dev.vercim.handycam;
 
 import dev.vercim.handycam.config.HandycamConfig;
+import dev.vercim.handycam.internal.telemetrika.HandycamTelemetry;
 import dev.vercim.handycam.internal.telemetrika.Telemetry;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
@@ -45,7 +46,7 @@ public final class HandycamMod {
                     .field("minecraft_version", HandycamMod::minecraftVersion)
                     .field("loader", metadata::loader)
                     .field("mod_version", metadata::modVersion);
-            telemetry = HandycamTelemetrySettings.register(builder, config).build();
+            telemetry = HandycamTelemetry.build(HandycamTelemetrySettings.register(builder, config));
             telemetry.start();
         } catch (IOException | IllegalArgumentException ex) {
             LOG.log(System.Logger.Level.WARNING, "Handycam telemetry endpoint is invalid or unavailable");
