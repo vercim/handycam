@@ -3,6 +3,9 @@
 ### Config
 - Added telemetry for mod & game version, global intensity, experimental features (enabled by default and can be turned off).
 
+### Fixes
+- Cancel pending telemetry snapshots when telemetry is turned off before sending.
+
 ## [2.1.1] - 2026-12-27
 
 ### Config

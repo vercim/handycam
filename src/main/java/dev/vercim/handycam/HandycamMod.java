@@ -42,11 +42,11 @@ public final class HandycamMod {
                     .endpoint(URI.create(endpoint))
                     .stateDirectory(stateDirectory)
                     .collectionExecutor(client::execute)
-                    .enabled(() -> config.telemetryEnabled)
                     .field("minecraft_version", HandycamMod::minecraftVersion)
                     .field("loader", metadata::loader)
                     .field("mod_version", metadata::modVersion);
-            telemetry = HandycamTelemetry.build(HandycamTelemetrySettings.register(builder, config));
+            telemetry = HandycamTelemetry.build(HandycamTelemetrySettings.register(builder, config),
+                    () -> config.telemetryEnabled);
             telemetry.start();
         } catch (IOException | IllegalArgumentException ex) {
             LOG.log(System.Logger.Level.WARNING, "Handycam telemetry endpoint is invalid or unavailable");

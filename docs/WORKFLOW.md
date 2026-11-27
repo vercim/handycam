@@ -141,7 +141,16 @@ If a valid snapshot returns HTTP `503` with `analytics_unavailable`, check the P
 
 For a specific target, replace `runActiveClient` with `:<target>:runClient`.
 
-For a packaged JAR, use a clean launcher profile. Add `-Dhandycam.telemetry.endpoint=https://127.0.0.1:8787/v1/snapshots` to its JVM arguments to test an existing JAR. This override uses `config/handycam-telemetry-test/telemetrika/` for the installation ID and delivery timestamps. To test the embedded endpoint path, build with `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` and launch without the endpoint override. This uses `config/telemetrika/`. With a self-signed certificate, add `-Djavax.net.ssl.trustStore=/absolute/path/to/game-cacerts` to the launcher's JVM arguments in either case.
+To test an existing JAR against the local Worker with a self-signed certificate, add both JVM arguments to a clean launcher profile.
+
+```text
+-Dhandycam.telemetry.endpoint=https://127.0.0.1:8787/v1/snapshots
+-Djavax.net.ssl.trustStore="/absolute/path/to/game-cacerts"
+```
+
+Replace the truststore path with the absolute path to the `game-cacerts` file containing the local Worker's certificate. For a password-protected PKCS12 truststore, also add `-Djavax.net.ssl.trustStorePassword=changeit`, using the password of your local copy if it differs. The endpoint override uses `config/handycam-telemetry-test/telemetrika/` for the installation ID and delivery timestamps.
+
+To test the embedded endpoint, build with `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` and pass the truststore arguments above without the endpoint override. This uses `config/telemetrika/`.
 
 In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `Handycam telemetry snapshot collected` followed by `Handycam telemetry snapshot sent (HTTP 204)`. Telemetrika records `last_success` in its state file after delivery. Find `telemetrika_snapshot` in the PostHog project's event stream by the file's `installation_id`. Production charts filter for `authorized: true`, so the local event is visible in the event stream. Check the loader, versions, Global Intensity, experimental settings, and absence of `authorized`. Relaunch with that profile and check that a second snapshot is held until the seven-day interval expires. In a separate fresh profile, set `"telemetryEnabled": false` in `config/handycam.json` before launch and verify that no Telemetrika state directory is created.
 
