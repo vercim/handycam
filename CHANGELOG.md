@@ -1,7 +1,7 @@
 ## [2.2.0-alpha] - 2026-11-27
 
 ### Config
-- Added telemetry for mod & game versions, global intensity, experimental features (enabled by default and can be turned off in settings).
+- Added telemetry for mod & game version, global intensity, experimental features (enabled by default and can be turned off).
 
 ## [2.1.1] - 2026-12-27
 
