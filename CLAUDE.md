@@ -70,6 +70,7 @@ src/main/java/dev/vercim/handycam/
     AbstractClientPlayerMixin.java — zeroes the sprint/speed/bow FOV modifier when enableVanillaFov=false (spyglass kept)
     GuiMixin.java                  — offsets/scales crosshair render per CrosshairSwaySystem (Gui up to 26.1, Hud from 26.2)
     ClientPacketListenerMixin.java — intercepts explosion packets → CameraShakeSystem.onExplosion()
+    HandsMixin.java                — hides first-person hands and held items
     LightningBoltMixin.java        — intercepts lightning tick → CameraShakeSystem.onLightning()
     LocalPlayerMixin.java          — intercepts item use completion → CameraShakeSystem.onItemEaten()
   fabric/client/                   — HandycamFabricClient (entry point, F10 key), HandycamModMenuIntegration,
@@ -100,7 +101,7 @@ Config is loaded on client start via `HandycamMod.initClient(configDir)`. The ef
 
 ## Camera and mixin rules
 
-- `CameraMixin` injects into `Camera.setup(...)` at `TAIL`. `detached` = not first-person; `thirdPersonReverse` distinguishes front from back third-person (second-person vs third-person config toggles).
+- `CameraMixin` injects into `Camera.setup(...)` at `TAIL`. `detached` = not first-person; both detached views share `enableEffectsThirdPerson`.
 - Rotation order matters: `rotateX(pitch)` → `rotateY(-yaw)` → `rotateZ(roll)`. Yaw is negated because Minecraft's Y-axis convention is inverted relative to JOML. Mutate `Camera.rotation` (a `Quaternionf`) in place; never reassign the reference.
 - Update the `xRot`/`yRot` scalars in first-person only, so the crosshair stays in sync.
 - Never write `Camera.position` directly; use `invokeMove()` (`@Invoker` in `CameraAccessor`), otherwise vanilla camera logic such as clip-to-block breaks.
@@ -120,7 +121,7 @@ Those rules describe the 1.21.x path (1.21.1 through 1.21.11). 26.1+ and 1.20.1 
 
 ## Config versioning
 
-`HandycamConfig.CURRENT_VERSION` is currently `4`. `migrate()` applies changes sequentially by `configVersion`; configs without the field deserialize to `0`.
+`HandycamConfig.CURRENT_VERSION` is currently `5`. `migrate()` applies changes sequentially by `configVersion`; configs without the field deserialize to `0`.
 
 To propagate a changed default to existing users, bump `CURRENT_VERSION` and add an `if (configVersion < N) { ... }` block in `migrate()`. Cosmetic default changes need no migration — just change the field initializer. Keep the config file name and format stable across releases.
 
