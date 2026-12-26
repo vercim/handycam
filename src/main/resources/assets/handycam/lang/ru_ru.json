@@ -17,6 +17,18 @@
   "handycam.config.category.bow_crossbow": "Лук и арбалет",
   "handycam.config.category.explosions": "Взрывы и молнии",
 
+  "handycam.config.group.forwardTilt": "Вперёд и назад",
+  "handycam.config.group.strafeTilt": "В стороны",
+  "handycam.config.group.breath": "Дыхание",
+  "handycam.config.group.idle": "В покое",
+  "handycam.config.group.jump": "Прыжок",
+  "handycam.config.group.landing": "Приземление",
+  "handycam.config.group.crouch": "Приседание",
+  "handycam.config.group.cameraSway": "Камера",
+  "handycam.config.group.crosshairDrift": "Прицел",
+  "handycam.config.group.hit": "Взмах рукой",
+  "handycam.config.group.damage": "Получение урона",
+
   "handycam.config.effects_enabled": "Эффекты Handycam",
   "handycam.config.effects_enabled.tooltip": "Переключение клавишей F10.",
   "handycam.config.disable_in_creative_flight": "Отключить эффекты в полёте",
