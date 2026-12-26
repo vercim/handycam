@@ -58,6 +58,12 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.hideCrosshair = v)
             .build());
 
+        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.hide_hands"), cfg.hideHands)
+            .setDefaultValue(false)
+            .setTooltip(Component.translatable("handycam.config.hide_hands.tooltip"))
+            .setSaveConsumer(v -> cfg.hideHands = v)
+            .build());
+
         general.addEntry(e.startIntSlider(Component.translatable("handycam.config.global_intensity"),
                 norm(cfg.masterIntensity, 1.6f), 0, 200)
             .setDefaultValue(100)

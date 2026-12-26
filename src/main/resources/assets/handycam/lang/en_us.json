@@ -28,6 +28,8 @@
   "handycam.config.enable_vanilla_fov.tooltip": "Allow vanilla FOV modifiers (sprinting, speed effects)",
   "handycam.config.hide_crosshair": "Hide Crosshair",
   "handycam.config.hide_crosshair.tooltip": "Hide the crosshair and its attack indicator even when camera effects are off.",
+  "handycam.config.hide_hands": "Hide Hands",
+  "handycam.config.hide_hands.tooltip": "Hide both hands and held items in first person.",
   "handycam.config.global_intensity": "Global Intensity",
   "handycam.config.global_intensity.tooltip": "Master volume for all effects",
   "handycam.config.detail_layers": "Detail Layers",

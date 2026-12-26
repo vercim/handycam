@@ -28,6 +28,8 @@
   "handycam.config.enable_vanilla_fov.tooltip": "Ванильные модификаторы FOV (бег, скорость)",
   "handycam.config.hide_crosshair": "Скрыть прицел",
   "handycam.config.hide_crosshair.tooltip": "Скрывает прицел и индикатор атаки под ним, даже когда эффекты камеры выключены.",
+  "handycam.config.hide_hands": "Скрыть руки",
+  "handycam.config.hide_hands.tooltip": "Скрывает обе руки и предметы в них при виде от первого лица.",
   "handycam.config.global_intensity": "Общая интенсивность",
   "handycam.config.global_intensity.tooltip": "Общая громкость всех эффектов",
   "handycam.config.detail_layers": "Слои детализации",

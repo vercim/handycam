@@ -104,6 +104,8 @@ NeoForge metadata pins Minecraft to `[26.3,26.3.1)` and Cloth Config to `[26.3,)
 |---|---|---|---|
 | Swing state of `LivingEntity` | public fields `swinging`, `swingTime` (the hit shake fires when `swinging && swingTime == 0`) | private `SwingState` behind `isSwinging()`, `getSwingAnimation(float)` and `getCurrentSwing()`; the first tick of a swing is read as a rising edge of `isSwinging()` or a drop of `getSwingAnimation(1f)` (restart mid-animation) | `camera/CameraShakeSystem.java` (`swingStarted`), `//? if >=26.3` |
 
+`HandsMixin` targets `ItemInHandRenderer.renderHandsWithItems` through 26.1.2, `ItemInHandRenderer.submitHandsWithItems` on 26.2, and `FirstPersonHandsAndItemsRenderer.submitHandsWithItems` on 26.3. The callback takes only `CallbackInfo` to accommodate the different hand render arguments.
+
 Camera, FOV, crosshair (`Hud`), key mapping, and NeoForge entry points are unchanged from 26.2.
 
 #### Quirks
