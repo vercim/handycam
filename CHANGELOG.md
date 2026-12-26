@@ -1,16 +1,8 @@
-## [Unreleased]
+## [2.1.1] - 2026-12-26
 
 ### Config
 - Clarified setting names and shortened tooltips in English and Russian.
 - General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
-
-### Fixes
-- Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
-- Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
-
-## [2.1.1] - 2026-12-26
-
-### Config
 - Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.
 - Added Hide Hands under General to hide both hands and held items in first person.
 - Combined front and rear camera effects into one toggle. It starts enabled if either view previously had effects enabled.
@@ -21,6 +13,8 @@
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
 ### Fixes
+- Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
+- Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 - Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.
 - Shared shake settings remain available when lightning is enabled and explosions are off.
 
