@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Config
+- General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
+
 ### Fixes
 - Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 

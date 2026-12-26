@@ -31,17 +31,26 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.effectsEnabled = v)
             .build());
 
-        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.disable_in_creative_flight"), cfg.disableInCreativeFlight)
+        general.addEntry(e.startIntSlider(Component.translatable("handycam.config.global_intensity"),
+                norm(cfg.masterIntensity, 1.6f), 0, 200)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.global_intensity.tooltip"))
+            .setSaveConsumer(v -> cfg.masterIntensity = denorm(v, 1.6f))
+            .build());
+
+        ConfigCategory advancedCategory = builder.getOrCreateCategory(Component.translatable("handycam.config.category.advanced"));
+
+        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.disable_in_creative_flight"), cfg.disableInCreativeFlight)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("handycam.config.disable_in_creative_flight.tooltip"))
             .setSaveConsumer(v -> cfg.disableInCreativeFlight = v)
             .build());
-        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.enable_effects_third_person"), cfg.enableEffectsThirdPerson)
+        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.enable_effects_third_person"), cfg.enableEffectsThirdPerson)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("handycam.config.enable_effects_third_person.tooltip"))
             .setSaveConsumer(v -> cfg.enableEffectsThirdPerson = v)
             .build());
-        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.enable_vanilla_fov"), cfg.enableVanillaFov)
+        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.enable_vanilla_fov"), cfg.enableVanillaFov)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("handycam.config.enable_vanilla_fov.tooltip"))
             .setSaveConsumer(v -> cfg.enableVanillaFov = v)
@@ -52,20 +61,13 @@ public class HandycamConfigScreen {
             .setTooltip(Component.translatable("handycam.config.hide_crosshair.tooltip"))
             .setSaveConsumer(v -> cfg.hideCrosshair = v)
             .build();
-        general.addEntry(hideCrosshairToggle);
+        advancedCategory.addEntry(hideCrosshairToggle);
         Requirement crosshairVisible = Requirement.isFalse(hideCrosshairToggle::getValue);
 
-        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.hide_hands"), cfg.hideHands)
+        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.hide_hands"), cfg.hideHands)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("handycam.config.hide_hands.tooltip"))
             .setSaveConsumer(v -> cfg.hideHands = v)
-            .build());
-
-        general.addEntry(e.startIntSlider(Component.translatable("handycam.config.global_intensity"),
-                norm(cfg.masterIntensity, 1.6f), 0, 200)
-            .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.global_intensity.tooltip"))
-            .setSaveConsumer(v -> cfg.masterIntensity = denorm(v, 1.6f))
             .build());
 
         var advancedToggle = e.startBooleanToggle(Component.translatable("handycam.config.advanced_settings"), cfg.advancedSettings)
@@ -73,7 +75,7 @@ public class HandycamConfigScreen {
             .setTooltip(Component.translatable("handycam.config.advanced_settings.tooltip"))
             .setSaveConsumer(v -> cfg.advancedSettings = v)
             .build();
-        general.addEntry(advancedToggle);
+        advancedCategory.addEntry(advancedToggle);
         Requirement advanced = Requirement.isTrue(advancedToggle::getValue);
         Requirement advancedCrosshair = Requirement.all(advanced, crosshairVisible);
 

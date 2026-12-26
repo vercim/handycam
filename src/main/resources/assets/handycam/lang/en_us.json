@@ -6,6 +6,7 @@
   "handycam.config.title": "Settings",
 
   "handycam.config.category.general": "General",
+  "handycam.config.category.advanced": "Advanced",
   "handycam.config.category.directional_tilt": "Directional",
   "handycam.config.category.breath_idle": "Breath & Idle",
   "handycam.config.category.walk_sprint": "Walk & Sprint",

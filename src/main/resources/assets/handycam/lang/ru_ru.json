@@ -6,6 +6,7 @@
   "handycam.config.title": "Настройки",
 
   "handycam.config.category.general": "Основные",
+  "handycam.config.category.advanced": "Расширенные",
   "handycam.config.category.directional_tilt": "Наклон",
   "handycam.config.category.breath_idle": "Дыхание и покой",
   "handycam.config.category.walk_sprint": "Ходьба и бег",
