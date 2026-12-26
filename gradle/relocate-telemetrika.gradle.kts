@@ -66,7 +66,7 @@ abstract class RelocateTelemetrika : DefaultTask() {
 repositories {
     maven {
         name = "githubPackages"
-        url = uri("https://maven.pkg.github.com/vercim/telemetrika-lib")
+        url = uri("https://maven.pkg.github.com/vercim/telemetrika")
         content { includeModule("dev.vercim.telemetrika", "telemetrika") }
         credentials(PasswordCredentials::class)
     }

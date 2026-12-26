@@ -20,7 +20,7 @@ The matrix is declared once in [`settings.gradle.kts`](../settings.gradle.kts); 
 ## Requirements
 
 - JDK 25+ to launch Gradle (Fabric Loom 1.18 refuses to load on anything older); the toolchain that compiles each target (Java 17 for 1.20.1, 21 for 1.21.x, 25 for 26.x) is provisioned automatically. CI installs all three JDKs.
-- Gradle resolves `dev.vercim.telemetrika:telemetrika` at the version pinned in `gradle.properties` from the private `vercim/telemetrika-lib` GitHub Packages registry. Set `githubPackagesUsername` and `githubPackagesPassword` in `~/.gradle/gradle.properties` using an account with package access and a classic token with `read:packages`. For a local library build, pass `-PtelemetrikaJar=/absolute/path/to/telemetrika-0.1.0.jar`. The build embeds the relocated library in every Handycam JAR, so players install Handycam and its usual mod dependencies.
+- Gradle resolves `dev.vercim.telemetrika:telemetrika` at the version pinned in `gradle.properties` from the private `vercim/telemetrika` GitHub Packages registry. Set `githubPackagesUsername` and `githubPackagesPassword` in `~/.gradle/gradle.properties` using an account with package access and a classic token with `read:packages`. For a local library build, pass `-PtelemetrikaJar=/absolute/path/to/telemetrika-0.1.0.jar`. The build embeds the relocated library in every Handycam JAR, so players install Handycam and its usual mod dependencies.
 - Windows: PowerShell, use `.\gradlew.bat`.
 - macOS / Linux: use `./gradlew`; if it is not executable:
 
@@ -92,7 +92,7 @@ Select the active target (any target from the matrix; this rewrites the sources 
 
 A packaged JAR uses the HTTPS endpoint supplied by `-PtelemetrikaEndpoint` when it was built. Without that property the JAR has an empty endpoint and skips delivery unless you set a JVM override, even when Handycam's **General → Telemetry** setting is enabled.
 
-Gradle dev clients send telemetry only when `-PtelemetryEndpoint` is supplied and the Handycam **General → Telemetry** setting is enabled. In Telemetrika's `worker/` directory, set `POSTHOG_PROJECT_TOKEN` and `POSTHOG_REGION` in the ignored `.dev.vars` file. Start the HTTPS Worker in a separate terminal. The `dev` script makes the Worker omit `authorized` from outgoing events. [Receiver setup](https://github.com/vercim/telemetrika-lib/blob/main/worker/README.md)
+Gradle dev clients send telemetry only when `-PtelemetryEndpoint` is supplied and the Handycam **General → Telemetry** setting is enabled. In Telemetrika's `worker/` directory, set `POSTHOG_PROJECT_TOKEN` and `POSTHOG_REGION` in the ignored `.dev.vars` file. Start the HTTPS Worker in a separate terminal. The `dev` script makes the Worker omit `authorized` from outgoing events. [Receiver setup](https://github.com/vercim/telemetrika/blob/main/worker/README.md)
 
 #### Windows (PowerShell)
 
@@ -103,7 +103,7 @@ In the first terminal, start the Worker. Keep the terminal open while testing. I
 ```powershell
 $repos = Join-Path $HOME 'Documents\Git'
 $tls = Join-Path $repos 'handycam\.gradle\telemetry-local'
-Set-Location (Join-Path $repos 'telemetrika-lib\worker')
+Set-Location (Join-Path $repos 'telemetrika\worker')
 $workerEnvArgs = @()
 if (!(Test-Path '.dev.vars') -and (Test-Path '.env.production')) {
     $workerEnvArgs = @('--env-file', '.env.production')
@@ -123,7 +123,7 @@ curl.exe -i --cacert .gradle/telemetry-local/loopback.pem -H 'Content-Type: appl
 
 #### macOS / Linux
 
-Start the Worker from `telemetrika-lib/worker`, using the paths to your TLS files.
+Start the Worker from `telemetrika/worker`, using the paths to your TLS files.
 
 ```bash
 npm run dev -- --local --port 8787 --local-protocol https --https-key-path path/to/loopback-key.pem --https-cert-path path/to/loopback.pem
