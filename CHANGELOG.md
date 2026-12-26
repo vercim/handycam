@@ -1,6 +1,7 @@
 ## [2.1.1] - 2026-12-26
 
 ### Config
+- Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.
 - Added Hide Crosshair under General to hide the crosshair and its attack indicator while keeping the rest of the HUD visible.
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
