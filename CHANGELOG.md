@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Config
+- Clarified setting names and shortened tooltips in English and Russian.
 - General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
 
 ### Fixes
