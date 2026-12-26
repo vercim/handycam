@@ -385,6 +385,7 @@ public class HandycamConfigScreen {
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.mouseSwaySmoothing = denorm(v, 0.09f))
             .build());
+        crosshairDriftGroup.setDisplayRequirement(crosshairVisible);
         mouse.addEntry(crosshairDriftGroup.build());
 
         ConfigCategory eat = category(builder, "eating_drinking");
@@ -601,27 +602,27 @@ public class HandycamConfigScreen {
 
     private static void linkEntries(ConfigCategory category) {
         for (Object item : category.getEntries()) {
-            if (item instanceof AbstractConfigEntry<?> entry) {
-                if (entry.getReferenceProviderEntries() == null) {
-                    link(entry);
-                } else {
-                    for (var child : entry.getReferenceProviderEntries()) {
-                        link(child.provideReferenceEntry());
-                    }
-                }
-            }
+            if (item instanceof AbstractConfigEntry<?> entry) link(entry);
         }
     }
 
     private static void link(AbstractConfigEntry<?> entry) {
         // Cloth treats an empty list as a clickable leaf and null as a hidden reference.
+        var children = entry.getReferenceProviderEntries();
+        if (children == null) {
+            children = List.of();
+        } else {
+            for (var child : children) link(child.provideReferenceEntry());
+        }
+
+        var links = children;
         Requirement visible = entry.getDisplayRequirement();
-        entry.setReferenceProviderEntries(visible == null || visible.check() ? List.of() : null);
+        entry.setReferenceProviderEntries(visible == null || visible.check() ? links : null);
         if (visible != null) {
             entry.setDisplayRequirement(() -> {
                 boolean show = visible.check();
                 if (show != (entry.getReferenceProviderEntries() != null)) {
-                    entry.setReferenceProviderEntries(show ? List.of() : null);
+                    entry.setReferenceProviderEntries(show ? links : null);
                     entry.requestReferenceRebuilding();
                 }
                 return show;
