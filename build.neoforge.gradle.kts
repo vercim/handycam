@@ -80,6 +80,10 @@ tasks.named("createMinecraftArtifacts") {
     dependsOn(tasks.named("stonecutterGenerate"))
 }
 
+tasks.named("verifyTelemetry") {
+    inputs.file(tasks.named<AbstractArchiveTask>("jar").flatMap { it.archiveFile })
+}
+
 tasks.register<Copy>("buildAndCollect") {
     group = "build"
     description = "Builds NeoForge and copies its release JAR to the root build directory."

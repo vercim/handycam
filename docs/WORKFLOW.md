@@ -127,6 +127,7 @@ In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `
 | Task | What it does |
 |---|---|
 | `runActiveClient` | Runs the active client with [local telemetry](#test-telemetry-locally) by default |
+| `verifyTelemetry` | Checks the final JAR for every target (or `:<target>:verifyTelemetry` for one). Runs during `build`. Verifies the configured endpoint, relocated SDK, integration and license and runs one shared SDK delivery test against a temporary loopback HTTPS server. Checks HTTP 204 and saved state without Minecraft, Wrangler or PostHog. |
 | `buildActive` | Builds the active target |
 | `buildAndCollect` | Builds every target and collects release JARs in `build/libs/` |
 | `:<target>:build` | Builds one target explicitly (useful when investigating loader integration) |

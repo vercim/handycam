@@ -73,6 +73,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = javaVersion
 }
 
+tasks.named("verifyTelemetry") {
+    inputs.file(loomx.modJar.flatMap { it.archiveFile })
+}
+
 tasks.register<Copy>("buildAndCollect") {
     group = "build"
     description = "Builds Fabric and copies its release JAR to the root build directory."

@@ -98,6 +98,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release = javaVersion
 }
 
+tasks.named("verifyTelemetry") {
+    inputs.file(tasks.named<AbstractArchiveTask>("reobfJar").flatMap { it.archiveFile })
+}
+
 tasks.register<Copy>("buildAndCollect") {
     group = "build"
     description = "Builds Forge and copies its release JAR to the root build directory."

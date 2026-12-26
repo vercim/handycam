@@ -84,3 +84,11 @@ tasks.register<RelocateTelemetrika>("relocateTelemetrika") {
     inputJar.set(layout.file(localJar.orElse(packageJar)))
     outputJar = layout.buildDirectory.file("telemetrika/telemetrika-handycam.jar")
 }
+
+tasks.register<JavaExec>("verifyTelemetryDelivery") {
+    group = "verification"
+    description = "Tests the relocated SDK against an isolated loopback HTTPS receiver."
+    classpath = files(tasks.named("relocateTelemetrika"))
+    mainClass.set(file("gradle/VerifyTelemetry.java").absolutePath)
+    workingDir = temporaryDir
+}
