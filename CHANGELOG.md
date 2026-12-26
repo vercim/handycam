@@ -4,7 +4,8 @@
 - Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.
 - Added Hide Hands under General to hide both hands and held items in first person.
 - Combined front and rear camera effects into one toggle. It starts enabled if either view previously had effects enabled.
-- Moved noise detail, decay rates, vertical walking bounce and crosshair shrink amount to handycam.json. Custom values are preserved.
+- Added Advanced Settings to show per-effect intensity and decay controls. Global intensity stays visible.
+- Moved noise detail, vertical walking bounce and crosshair shrink amount to handycam.json. Custom values are preserved.
 - Shortened the default shake after jumps, damage and explosions.
 - Added Hide Crosshair under General to hide the crosshair and its attack indicator while keeping the rest of the HUD visible.
 - Moved all settings to one scrollable page with a sidebar for category navigation.

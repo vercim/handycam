@@ -68,6 +68,15 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.masterIntensity = denorm(v, 1.6f))
             .build());
 
+        var advancedToggle = e.startBooleanToggle(Component.translatable("handycam.config.advanced_settings"), cfg.advancedSettings)
+            .setDefaultValue(false)
+            .setTooltip(Component.translatable("handycam.config.advanced_settings.tooltip"))
+            .setSaveConsumer(v -> cfg.advancedSettings = v)
+            .build();
+        general.addEntry(advancedToggle);
+        Requirement advanced = Requirement.isTrue(advancedToggle::getValue);
+        Requirement advancedCrosshair = Requirement.all(advanced, crosshairVisible);
+
         ConfigCategory tilt = builder.getOrCreateCategory(Component.translatable("handycam.config.category.directional_tilt"));
 
         var forwardTiltToggle = e.startBooleanToggle(Component.translatable("handycam.config.forward_tilt_enabled"), cfg.forwardTiltEnabled)
@@ -81,8 +90,18 @@ public class HandycamConfigScreen {
                 norm(cfg.forwardTiltIntensity, 2.4f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.forward_tilt_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(forwardTiltToggle::getValue))
             .setSaveConsumer(v -> cfg.forwardTiltIntensity = denorm(v, 2.4f))
+            .build());
+
+        tilt.addEntry(e.startIntSlider(Component.translatable("handycam.config.forward_tilt_decay"),
+                norm(cfg.forwardTiltDecay, 1f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.forward_tilt_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(forwardTiltToggle::getValue))
+            .setSaveConsumer(v -> cfg.forwardTiltDecay = denorm(v, 1f))
             .build());
 
         var strafeTiltToggle = e.startBooleanToggle(Component.translatable("handycam.config.strafe_tilt_enabled"), cfg.strafeTiltEnabled)
@@ -96,8 +115,18 @@ public class HandycamConfigScreen {
                 norm(cfg.strafeTiltIntensity, 2.4f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.strafe_tilt_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(strafeTiltToggle::getValue))
             .setSaveConsumer(v -> cfg.strafeTiltIntensity = denorm(v, 2.4f))
+            .build());
+
+        tilt.addEntry(e.startIntSlider(Component.translatable("handycam.config.strafe_tilt_decay"),
+                norm(cfg.strafeTiltDecay, 1f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.strafe_tilt_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(strafeTiltToggle::getValue))
+            .setSaveConsumer(v -> cfg.strafeTiltDecay = denorm(v, 1f))
             .build());
 
         ConfigCategory idle = builder.getOrCreateCategory(Component.translatable("handycam.config.category.breath_idle"));
@@ -113,6 +142,7 @@ public class HandycamConfigScreen {
                 norm(cfg.breathIntensity, 1f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.breath_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(breathToggle::getValue))
             .setSaveConsumer(v -> cfg.breathIntensity = denorm(v, 1f))
             .build());
@@ -128,6 +158,7 @@ public class HandycamConfigScreen {
                 norm(cfg.idleIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.idle_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(idleToggle::getValue))
             .setSaveConsumer(v -> cfg.idleIntensity = denorm(v, 1.5f))
             .build());
@@ -144,6 +175,7 @@ public class HandycamConfigScreen {
                 norm(cfg.idleTremorScale, 0.75f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.hand_tremor.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(idleToggle::getValue))
             .setSaveConsumer(v -> cfg.idleTremorScale = denorm(v, 0.75f))
             .build());
@@ -161,6 +193,7 @@ public class HandycamConfigScreen {
                 norm(cfg.walkBobIntensity, 2.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.bob_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(walkBobToggle::getValue))
             .setSaveConsumer(v -> cfg.walkBobIntensity = denorm(v, 2.5f))
             .build());
@@ -177,6 +210,7 @@ public class HandycamConfigScreen {
                 norm(cfg.sprintBobMult, 1.8f), 50, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.sprint_bob_boost.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(walkBobToggle::getValue))
             .setSaveConsumer(v -> cfg.sprintBobMult = denorm(v, 1.8f))
             .build());
@@ -194,8 +228,18 @@ public class HandycamConfigScreen {
                 norm(cfg.jumpIntensity, 4.1f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.jump_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(jumpToggle::getValue))
             .setSaveConsumer(v -> cfg.jumpIntensity = denorm(v, 4.1f))
+            .build());
+
+        jump.addEntry(e.startIntSlider(Component.translatable("handycam.config.jump_decay"),
+                norm(cfg.jumpDecay, 6.0f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.jump_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(jumpToggle::getValue))
+            .setSaveConsumer(v -> cfg.jumpDecay = denorm(v, 6.0f))
             .build());
 
         var landingToggle = e.startBooleanToggle(Component.translatable("handycam.config.landing_enabled"), cfg.landingEnabled)
@@ -209,6 +253,7 @@ public class HandycamConfigScreen {
                 norm(cfg.landingIntensity, 3.85f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.landing_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(landingToggle::getValue))
             .setSaveConsumer(v -> cfg.landingIntensity = denorm(v, 3.85f))
             .build());
@@ -224,6 +269,7 @@ public class HandycamConfigScreen {
                 norm(cfg.crouchIntensity, 3.2f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.crouch_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(crouchToggle::getValue))
             .setSaveConsumer(v -> cfg.crouchIntensity = denorm(v, 3.2f))
             .build());
@@ -241,6 +287,7 @@ public class HandycamConfigScreen {
                 norm(cfg.turnSway, 0.096f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.turn_sway.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
             .setSaveConsumer(v -> cfg.turnSway = denorm(v, 0.096f))
             .build());
@@ -267,6 +314,7 @@ public class HandycamConfigScreen {
                 norm(cfg.swayYawLag, 0.08f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.yaw_sway.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
             .setSaveConsumer(v -> cfg.swayYawLag = denorm(v, 0.08f))
             .build());
@@ -275,6 +323,7 @@ public class HandycamConfigScreen {
                 norm(cfg.swayPitchLag, 0.14f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.pitch_sway.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
             .setSaveConsumer(v -> cfg.swayPitchLag = denorm(v, 0.14f))
             .build());
@@ -291,7 +340,7 @@ public class HandycamConfigScreen {
                 norm(cfg.mouseSwayScale, 0.3f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.mouse_sway_scale.tooltip"))
-            .setDisplayRequirement(crosshairVisible)
+            .setDisplayRequirement(advancedCrosshair)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.mouseSwayScale = denorm(v, 0.3f))
             .build());
@@ -300,7 +349,7 @@ public class HandycamConfigScreen {
                 norm(cfg.verticalDriftIntensity, 0.9f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.crosshair_vertical_drift.tooltip"))
-            .setDisplayRequirement(crosshairVisible)
+            .setDisplayRequirement(advancedCrosshair)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.verticalDriftIntensity = denorm(v, 0.9f))
             .build());
@@ -327,6 +376,7 @@ public class HandycamConfigScreen {
                 norm(cfg.eatIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.eat_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(eatToggle::getValue))
             .setSaveConsumer(v -> cfg.eatIntensity = denorm(v, 1.5f))
             .build());
@@ -335,6 +385,7 @@ public class HandycamConfigScreen {
                 norm(cfg.eatSwayAmount, 1.2f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.eat_sway_amount.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(eatToggle::getValue))
             .setSaveConsumer(v -> cfg.eatSwayAmount = denorm(v, 1.2f))
             .build());
@@ -365,8 +416,18 @@ public class HandycamConfigScreen {
                 norm(cfg.hitIntensity, 2f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.hit_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(hitToggle::getValue))
             .setSaveConsumer(v -> cfg.hitIntensity = denorm(v, 2f))
+            .build());
+
+        hit.addEntry(e.startIntSlider(Component.translatable("handycam.config.hit_decay"),
+                norm(cfg.hitDecay, 20f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.hit_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(hitToggle::getValue))
+            .setSaveConsumer(v -> cfg.hitDecay = denorm(v, 20f))
             .build());
 
         var damageToggle = e.startBooleanToggle(Component.translatable("handycam.config.damage_enabled"), cfg.damageEnabled)
@@ -380,8 +441,18 @@ public class HandycamConfigScreen {
                 norm(cfg.damageIntensity, 2f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.damage_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(damageToggle::getValue))
             .setSaveConsumer(v -> cfg.damageIntensity = denorm(v, 2f))
+            .build());
+
+        hit.addEntry(e.startIntSlider(Component.translatable("handycam.config.damage_decay"),
+                norm(cfg.damageDecay, 1.5f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.damage_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(damageToggle::getValue))
+            .setSaveConsumer(v -> cfg.damageDecay = denorm(v, 1.5f))
             .build());
 
         ConfigCategory bow = builder.getOrCreateCategory(Component.translatable("handycam.config.category.bow_crossbow"));
@@ -397,8 +468,18 @@ public class HandycamConfigScreen {
                 norm(cfg.bowRecoilIntensity, 2.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.bow_recoil_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(bowToggle::getValue))
             .setSaveConsumer(v -> cfg.bowRecoilIntensity = denorm(v, 2.5f))
+            .build());
+
+        bow.addEntry(e.startIntSlider(Component.translatable("handycam.config.bow_recoil_decay"),
+                norm(cfg.bowRecoilDecay, 9f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.bow_recoil_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(Requirement.isTrue(bowToggle::getValue))
+            .setSaveConsumer(v -> cfg.bowRecoilDecay = denorm(v, 9f))
             .build());
 
         bow.addEntry(e.startIntSlider(Component.translatable("handycam.config.bow_concentration"),
@@ -445,8 +526,18 @@ public class HandycamConfigScreen {
                 norm(cfg.explosionIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.explosion_intensity.tooltip"))
+            .setDisplayRequirement(advanced)
             .setRequirement(shockwaveEnabled)
             .setSaveConsumer(v -> cfg.explosionIntensity = denorm(v, 1.5f))
+            .build());
+
+        explosion.addEntry(e.startIntSlider(Component.translatable("handycam.config.explosion_decay"),
+                norm(cfg.explosionDecay, 0.8f), 25, 300)
+            .setDefaultValue(100)
+            .setTooltip(Component.translatable("handycam.config.explosion_decay.tooltip"))
+            .setDisplayRequirement(advanced)
+            .setRequirement(shockwaveEnabled)
+            .setSaveConsumer(v -> cfg.explosionDecay = denorm(v, 0.8f))
             .build());
 
         explosion.addEntry(e.startIntSlider(Component.translatable("handycam.config.explosion_max_distance"),

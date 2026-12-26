@@ -22,6 +22,7 @@ public class HandycamConfig {
 
     public int configVersion = 0;
 
+    public boolean advancedSettings          = false;
     public boolean effectsEnabled            = true;
     public boolean disableInCreativeFlight   = true;
     public boolean enableEffectsThirdPerson  = false;
