@@ -20,7 +20,7 @@ The matrix is declared once in [`settings.gradle.kts`](../settings.gradle.kts); 
 ## Requirements
 
 - JDK 25+ to launch Gradle (Fabric Loom 1.18 refuses to load on anything older); the toolchain that compiles each target (Java 17 for 1.20.1, 21 for 1.21.x, 25 for 26.x) is provisioned automatically. CI installs all three JDKs.
-- Gradle resolves `dev.vercim.telemetrika:telemetrika` at the version pinned in `gradle.properties` from the private `vercim/telemetrika` GitHub Packages registry. Set `githubPackagesUsername` and `githubPackagesPassword` in `~/.gradle/gradle.properties` using an account with package access and a classic token with `read:packages`. For a local library build, pass `-PtelemetrikaJar=/absolute/path/to/telemetrika-0.1.0.jar`. The build embeds the relocated library in every Handycam JAR, so players install Handycam and its usual mod dependencies.
+- Gradle resolves `dev.vercim:telemetrika` at the version pinned in `gradle.properties` from the private `vercim/telemetrika` GitHub Packages registry. Set `githubPackagesUsername` and `githubPackagesPassword` in `~/.gradle/gradle.properties` using an account with package access and a classic token with `read:packages`. For a local library build, pass `-PtelemetrikaJar=/absolute/path/to/telemetrika-0.1.1.jar`. The build embeds the relocated library in every Handycam JAR, so players install Handycam and its usual mod dependencies.
 - Windows: PowerShell, use `.\gradlew.bat`.
 - macOS / Linux: use `./gradlew`; if it is not executable:
 

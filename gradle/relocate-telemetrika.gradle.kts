@@ -67,13 +67,13 @@ repositories {
     maven {
         name = "githubPackages"
         url = uri("https://maven.pkg.github.com/vercim/telemetrika")
-        content { includeModule("dev.vercim.telemetrika", "telemetrika") }
+        content { includeModule("dev.vercim", "telemetrika") }
         credentials(PasswordCredentials::class)
     }
 }
 
 val telemetrikaVersion = providers.gradleProperty("telemetrikaVersion").get()
-val telemetrikaDependency = dependencies.create("dev.vercim.telemetrika:telemetrika:$telemetrikaVersion")
+val telemetrikaDependency = dependencies.create("dev.vercim:telemetrika:$telemetrikaVersion")
 val telemetrikaPackage = configurations.detachedConfiguration(telemetrikaDependency).apply {
     isTransitive = false
 }
