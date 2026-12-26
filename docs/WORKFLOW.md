@@ -90,7 +90,7 @@ Select the active target (any target from the matrix; this rewrites the sources 
 
 ### Test telemetry locally
 
-A packaged JAR uses the HTTPS endpoint supplied by `-PtelemetrikaEndpoint` when it was built. Without that property the JAR has an empty endpoint and skips delivery unless you set a JVM override, even when Handycam's **General → Telemetry** setting is enabled.
+Packaged JARs use the production receiver by default. To override it at build time, pass `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` or use `-PtelemetrikaEndpoint=` to disable delivery in the JAR. The JVM override and the in-game telemetry setting still apply.
 
 For a Gradle client, use Node.js 24 and run `npm ci` once in `telemetrika/worker`. With sibling checkouts and TLS files in `.gradle/telemetry-local/`, run these commands in separate terminals. Enable **General → Telemetry** in Handycam.
 
@@ -201,14 +201,14 @@ Use a clean client profile each time.
 ## Release
 
 1. Update `mod_version` in `gradle.properties` and add its section to `CHANGELOG.md`.
-2. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. To collect JARs with this endpoint locally, run one of these commands. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
+2. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Local builds already use this production endpoint. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
 
    ```powershell
-   .\gradlew.bat buildAndCollect '-PtelemetrikaEndpoint=https://telemetrika-receiver.vercim.workers.dev/v1/snapshots'
+   .\gradlew.bat buildAndCollect
    ```
 
    ```bash
-   ./gradlew buildAndCollect -PtelemetrikaEndpoint=https://telemetrika-receiver.vercim.workers.dev/v1/snapshots
+   ./gradlew buildAndCollect
    ```
 3. Create and push the matching `v<mod_version>` tag.
 

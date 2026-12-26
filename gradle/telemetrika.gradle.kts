@@ -3,7 +3,7 @@ import java.net.URI
 
 val relocatedCore = rootProject.tasks.named("relocateTelemetrika")
 val coreClasses = files(relocatedCore)
-val telemetryEndpoint = providers.gradleProperty("telemetrikaEndpoint").orElse("").map { value ->
+val telemetryEndpoint = providers.gradleProperty("telemetrikaEndpoint").orElse("https://telemetrika-receiver.vercim.workers.dev/v1/snapshots").map { value ->
     if (value.isNotEmpty()) {
         val endpoint = runCatching { URI(value) }.getOrNull()
         require(endpoint != null && endpoint.scheme.equals("https", ignoreCase = true) && endpoint.host != null &&
