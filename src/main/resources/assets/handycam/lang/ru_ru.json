@@ -14,7 +14,7 @@
   "handycam.config.category.eating_drinking": "Еда и питьё",
   "handycam.config.category.swing_damage": "Удар и урон",
   "handycam.config.category.bow_crossbow": "Лук и арбалет",
-  "handycam.config.category.explosions": "Взрывы",
+  "handycam.config.category.explosions": "Взрывы и молнии",
 
   "handycam.config.effects_enabled": "Эффекты включены",
   "handycam.config.effects_enabled.tooltip": "Главный переключатель эффектов",
@@ -130,12 +130,12 @@
   "handycam.config.bow_crosshair_shrink_enabled": "[E] Уменьшение прицела",
   "handycam.config.bow_crosshair_shrink_enabled.tooltip": "Экспериментальная функция! Уменьшать прицел при полном натяжении лука",
 
-  "handycam.config.explosion_enabled": "Включено",
+  "handycam.config.explosion_enabled": "Взрывы включены",
   "handycam.config.explosion_enabled.tooltip": "Ударная волна камеры при близком взрыве",
   "handycam.config.lightning_enabled": "Молния включена",
   "handycam.config.lightning_enabled.tooltip": "Тряска камеры при ударе молнии поблизости",
   "handycam.config.explosion_intensity": "Интенсивность",
-  "handycam.config.explosion_intensity.tooltip": "Сила ударной волны взрыва",
+  "handycam.config.explosion_intensity.tooltip": "Сила тряски камеры от взрывов и молний",
   "handycam.config.explosion_max_distance": "Максимальная дистанция",
-  "handycam.config.explosion_max_distance.tooltip": "Макс. дальность взрыва в блоках"
+  "handycam.config.explosion_max_distance.tooltip": "Максимальное расстояние до взрыва или удара молнии в блоках"
 }

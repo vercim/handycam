@@ -47,11 +47,13 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.enableVanillaFov = v)
             .build());
 
-        general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.hide_crosshair"), cfg.hideCrosshair)
+        var hideCrosshairToggle = e.startBooleanToggle(Component.translatable("handycam.config.hide_crosshair"), cfg.hideCrosshair)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("handycam.config.hide_crosshair.tooltip"))
             .setSaveConsumer(v -> cfg.hideCrosshair = v)
-            .build());
+            .build();
+        general.addEntry(hideCrosshairToggle);
+        Requirement crosshairVisible = Requirement.isFalse(hideCrosshairToggle::getValue);
 
         general.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.hide_hands"), cfg.hideHands)
             .setDefaultValue(false)
@@ -280,6 +282,7 @@ public class HandycamConfigScreen {
         var crosshairDriftToggle = e.startBooleanToggle(Component.translatable("handycam.config.crosshair_drift_enabled"), cfg.mouseLeadEnabled)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("handycam.config.crosshair_drift_enabled.tooltip"))
+            .setDisplayRequirement(crosshairVisible)
             .setSaveConsumer(v -> cfg.mouseLeadEnabled = v)
             .build();
         mouse.addEntry(crosshairDriftToggle);
@@ -288,6 +291,7 @@ public class HandycamConfigScreen {
                 norm(cfg.mouseSwayScale, 0.3f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.mouse_sway_scale.tooltip"))
+            .setDisplayRequirement(crosshairVisible)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.mouseSwayScale = denorm(v, 0.3f))
             .build());
@@ -296,6 +300,7 @@ public class HandycamConfigScreen {
                 norm(cfg.verticalDriftIntensity, 0.9f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.crosshair_vertical_drift.tooltip"))
+            .setDisplayRequirement(crosshairVisible)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.verticalDriftIntensity = denorm(v, 0.9f))
             .build());
@@ -304,6 +309,7 @@ public class HandycamConfigScreen {
                 norm(cfg.mouseSwaySmoothing, 0.09f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.mouse_sway_smoothness.tooltip"))
+            .setDisplayRequirement(crosshairVisible)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
             .setSaveConsumer(v -> cfg.mouseSwaySmoothing = denorm(v, 0.09f))
             .build());
@@ -412,6 +418,7 @@ public class HandycamConfigScreen {
         var bowCrosshairToggle = e.startBooleanToggle(Component.translatable("handycam.config.bow_crosshair_shrink_enabled"), cfg.bowCrosshairShrinkEnabled)
             .setDefaultValue(false)
             .setTooltip(Component.translatable("handycam.config.bow_crosshair_shrink_enabled.tooltip"))
+            .setDisplayRequirement(crosshairVisible)
             .setRequirement(Requirement.isTrue(bowToggle::getValue))
             .setSaveConsumer(v -> cfg.bowCrosshairShrinkEnabled = v)
             .build();
@@ -426,17 +433,19 @@ public class HandycamConfigScreen {
             .build();
         explosion.addEntry(explosionToggle);
 
-        explosion.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.lightning_enabled"), cfg.lightningEnabled)
+        var lightningToggle = e.startBooleanToggle(Component.translatable("handycam.config.lightning_enabled"), cfg.lightningEnabled)
             .setDefaultValue(true)
             .setTooltip(Component.translatable("handycam.config.lightning_enabled.tooltip"))
             .setSaveConsumer(v -> cfg.lightningEnabled = v)
-            .build());
+            .build();
+        explosion.addEntry(lightningToggle);
+        Requirement shockwaveEnabled = Requirement.isTrue(() -> explosionToggle.getValue() || lightningToggle.getValue());
 
         explosion.addEntry(e.startIntSlider(Component.translatable("handycam.config.explosion_intensity"),
                 norm(cfg.explosionIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.explosion_intensity.tooltip"))
-            .setRequirement(Requirement.isTrue(explosionToggle::getValue))
+            .setRequirement(shockwaveEnabled)
             .setSaveConsumer(v -> cfg.explosionIntensity = denorm(v, 1.5f))
             .build());
 
@@ -444,7 +453,7 @@ public class HandycamConfigScreen {
                 norm(cfg.explosionMaxDistance, 20f), 10, 200)
             .setDefaultValue(100)
             .setTooltip(Component.translatable("handycam.config.explosion_max_distance.tooltip"))
-            .setRequirement(Requirement.isTrue(explosionToggle::getValue))
+            .setRequirement(shockwaveEnabled)
             .setSaveConsumer(v -> cfg.explosionMaxDistance = denorm(v, 20f))
             .build());
 

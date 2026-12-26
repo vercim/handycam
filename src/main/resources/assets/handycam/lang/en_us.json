@@ -14,7 +14,7 @@
   "handycam.config.category.eating_drinking": "Eat & Drink",
   "handycam.config.category.swing_damage": "Swing & Damage",
   "handycam.config.category.bow_crossbow": "Bow & Crossbow",
-  "handycam.config.category.explosions": "Explosions",
+  "handycam.config.category.explosions": "Explosions and Lightning",
 
   "handycam.config.effects_enabled": "Effects Enabled",
   "handycam.config.effects_enabled.tooltip": "Master switch for all effects",
@@ -130,12 +130,12 @@
   "handycam.config.bow_crosshair_shrink_enabled": "[E] Crosshair Shrink Enabled",
   "handycam.config.bow_crosshair_shrink_enabled.tooltip": "Experimental! Shrink crosshair when bow is fully drawn",
 
-  "handycam.config.explosion_enabled": "Enabled",
+  "handycam.config.explosion_enabled": "Enable Explosions",
   "handycam.config.explosion_enabled.tooltip": "Camera shockwave when a nearby explosion occurs",
   "handycam.config.lightning_enabled": "Lightning Enabled",
   "handycam.config.lightning_enabled.tooltip": "Camera shake when lightning strikes nearby",
   "handycam.config.explosion_intensity": "Intensity",
-  "handycam.config.explosion_intensity.tooltip": "Strength of the explosion shockwave",
+  "handycam.config.explosion_intensity.tooltip": "Camera shake strength for explosions and lightning",
   "handycam.config.explosion_max_distance": "Max Distance",
-  "handycam.config.explosion_max_distance.tooltip": "Max range in blocks for explosion shake"
+  "handycam.config.explosion_max_distance.tooltip": "Maximum distance to an explosion or lightning strike in blocks"
 }

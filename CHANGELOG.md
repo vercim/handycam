@@ -9,6 +9,10 @@
 - Added Hide Crosshair under General to hide the crosshair and its attack indicator while keeping the rest of the HUD visible.
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
+### Fixes
+- Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.
+- Shared shake settings remain available when lightning is enabled and explosions are off.
+
 ## [2.1.0-beta] - 2026-10-16
 
 ### Compatibility
