@@ -5,6 +5,7 @@
 - General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
 
 ### Fixes
+- Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
 - Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 
 ## [2.1.1] - 2026-12-26

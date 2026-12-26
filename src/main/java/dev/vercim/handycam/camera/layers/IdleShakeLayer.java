@@ -31,7 +31,7 @@ public class IdleShakeLayer implements ShakeLayer {
         HandycamConfig cfg = HandycamConfig.get();
         if (!cfg.idleEnabled) return CameraOffset.ZERO;
 
-        float concentration = 1f - state.bowDrawProgress * cfg.bowConcentration;
+        float concentration = cfg.bowEnabled ? 1f - state.bowDrawProgress * cfg.bowConcentration : 1f;
         if (concentration < 0f) concentration = 0f;
 
         float intensity = cfg.idleIntensity * cfg.masterIntensity * concentration;
