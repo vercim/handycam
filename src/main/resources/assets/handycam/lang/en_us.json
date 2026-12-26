@@ -15,7 +15,7 @@
   "handycam.config.category.eating_drinking": "Eat & Drink",
   "handycam.config.category.swing_damage": "Swings & Damage",
   "handycam.config.category.bow_crossbow": "Bow & Crossbow",
-  "handycam.config.category.explosions": "Explosions and Lightning",
+  "handycam.config.category.explosions": "Explosions & Lightning",
 
   "handycam.config.effects_enabled": "Handycam Effects",
   "handycam.config.effects_enabled.tooltip": "Toggle with F10.",

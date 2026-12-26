@@ -7,7 +7,7 @@
 
   "handycam.config.category.general": "Основные",
   "handycam.config.category.advanced": "Расширенные",
-  "handycam.config.category.directional_tilt": "Наклон при движении",
+  "handycam.config.category.directional_tilt": "Наклон движения",
   "handycam.config.category.breath_idle": "Дыхание и покой",
   "handycam.config.category.walk_sprint": "Ходьба и бег",
   "handycam.config.category.jump_crouch": "Прыжок и присед",
