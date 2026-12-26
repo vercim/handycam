@@ -26,6 +26,8 @@
   "handycam.config.enable_effects_second_person.tooltip": "Эффекты тряски от 2-го лица",
   "handycam.config.enable_vanilla_fov": "Ванильное поле зрения",
   "handycam.config.enable_vanilla_fov.tooltip": "Ванильные модификаторы FOV (бег, скорость)",
+  "handycam.config.hide_crosshair": "Скрыть прицел",
+  "handycam.config.hide_crosshair.tooltip": "Скрывает прицел и индикатор атаки под ним, даже когда эффекты камеры выключены.",
   "handycam.config.global_intensity": "Общая интенсивность",
   "handycam.config.global_intensity.tooltip": "Общая громкость всех эффектов",
   "handycam.config.detail_layers": "Слои детализации",

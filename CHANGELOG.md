@@ -1,3 +1,8 @@
+## [2.1.1] - 2026-12-26
+
+### Config
+- Added Hide Crosshair under General to hide the crosshair and its attack indicator while keeping the rest of the HUD visible.
+
 ## [2.1.0-beta] - 2026-10-16
 
 ### Compatibility

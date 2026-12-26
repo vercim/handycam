@@ -27,6 +27,7 @@ public class HandycamConfig {
     public boolean enableEffectsThirdPerson  = false;
     public boolean enableEffectsSecondPerson = false;
     public boolean enableVanillaFov          = true;
+    public boolean hideCrosshair             = false;
 
     public float masterIntensity = 1.6f;
     public int   noiseOctaves    = 4;
