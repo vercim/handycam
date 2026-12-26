@@ -120,6 +120,8 @@ Replace the truststore path with the absolute path to the `game-cacerts` file co
 
 To test the embedded endpoint, build with `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` and pass the truststore arguments above without the endpoint override. This uses `config/telemetrika/`.
 
+Search `logs/latest.log` for `Handycam telemetry`. Initialization identifies a local or remote receiver and whether the endpoint came from the JAR or a JVM override. An empty endpoint or disabled setting is logged once. Deferred deliveries and scheduled retries include the next check time in UTC. Initialization alone does not confirm delivery.
+
 In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `Handycam telemetry snapshot collected` followed by `Handycam telemetry snapshot sent (HTTP 204)`. Telemetrika records `last_success` in its state file after delivery. Find `telemetrika_snapshot` in the PostHog project's event stream by the file's `installation_id`. Production charts filter for `authorized: true`, so the local event is visible in the event stream. Check the loader, versions, Global Intensity, experimental settings, and absence of `authorized`. Relaunch with that profile and check that a second snapshot is held until the seven-day interval expires. In a separate fresh profile, set `"telemetryEnabled": false` in `config/handycam.json` before launch and verify that no Telemetrika state directory is created.
 
 ### Tasks
