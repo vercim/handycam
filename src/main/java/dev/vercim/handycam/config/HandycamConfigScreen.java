@@ -17,6 +17,8 @@ public class HandycamConfigScreen {
         ConfigBuilder builder = ConfigBuilder.create()
             .setParentScreen(parent)
             .setTitle(Component.translatable("handycam.config.title"));
+        builder.setGlobalized(true);
+        builder.setGlobalizedExpanded(true);
 
         HandycamConfig cfg = HandycamConfig.get();
         ConfigEntryBuilder e = builder.entryBuilder();
