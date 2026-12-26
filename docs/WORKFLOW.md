@@ -92,48 +92,12 @@ Select the active target (any target from the matrix; this rewrites the sources 
 
 A packaged JAR uses the HTTPS endpoint supplied by `-PtelemetrikaEndpoint` when it was built. Without that property the JAR has an empty endpoint and skips delivery unless you set a JVM override, even when Handycam's **General → Telemetry** setting is enabled.
 
-Gradle dev clients send telemetry only when `-PtelemetryEndpoint` is supplied and the Handycam **General → Telemetry** setting is enabled. In Telemetrika's `worker/` directory, set `POSTHOG_PROJECT_TOKEN` and `POSTHOG_REGION` in the ignored `.dev.vars` file. Start the HTTPS Worker in a separate terminal. The `dev` script makes the Worker omit `authorized` from outgoing events. [Receiver setup](https://github.com/vercim/telemetrika/blob/main/worker/README.md)
+With sibling checkouts and TLS files in `.gradle/telemetry-local/`, run these commands in separate terminals. Enable **General / Telemetry** in Handycam.
 
-#### Windows (PowerShell)
+1. From `telemetrika/worker`, run `npm run dev:https`. The [receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md) uses `loopback-key.pem` and `loopback.pem`. Configure PostHog in `.dev.vars`. If absent, the command loads `.env.production` when available. Events reach the configured project without the statistics marker.
+2. From Handycam, run `.\gradlew.bat runActiveClient -Ptelemetry` (Windows) or `./gradlew runActiveClient -Ptelemetry` (macOS/Linux).
 
-This example assumes sibling checkouts under `$HOME\Documents\Git` and an existing loopback key, certificate, and Java truststore under `handycam\.gradle\telemetry-local`. If you need to set up TLS files first, follow the receiver setup linked above and the Java truststore instructions below.
-
-In the first terminal, start the Worker. Keep the terminal open while testing. If the Worker is already running on port `8787`, go straight to the second terminal.
-
-```powershell
-$repos = Join-Path $HOME 'Documents\Git'
-$tls = Join-Path $repos 'handycam\.gradle\telemetry-local'
-Set-Location (Join-Path $repos 'telemetrika\worker')
-$workerEnvArgs = @()
-if (!(Test-Path '.dev.vars') -and (Test-Path '.env.production')) {
-    $workerEnvArgs = @('--env-file', '.env.production')
-}
-npm run dev -- --local --port 8787 --local-protocol https --https-key-path "$tls\loopback-key.pem" --https-cert-path "$tls\loopback.pem" @workerEnvArgs
-```
-
-The command uses `.dev.vars` when present. If only `.env.production` exists, it loads the PostHog token and region from that file. The Worker still runs locally with `COUNT_IN_STATISTICS=false`.
-
-In the second terminal, switch to Handycam and check the receiver. Expect HTTP `400` and `invalid_snapshot` from the empty request. Then launch the client.
-
-```powershell
-Set-Location (Join-Path $HOME 'Documents\Git\handycam')
-curl.exe -i --cacert .gradle/telemetry-local/loopback.pem -H 'Content-Type: application/json' --data-binary '{}' 'https://127.0.0.1:8787/v1/snapshots'
-.\gradlew.bat runActiveClient '-PtelemetryEndpoint=https://127.0.0.1:8787/v1/snapshots' '-PtelemetryTrustStore=.gradle/telemetry-local/game-cacerts'
-```
-
-#### macOS / Linux
-
-Start the Worker from `telemetrika/worker`, using the paths to your TLS files.
-
-```bash
-npm run dev -- --local --port 8787 --local-protocol https --https-key-path path/to/loopback-key.pem --https-cert-path path/to/loopback.pem
-```
-
-In a second terminal, launch the client from the Handycam repository.
-
-```bash
-./gradlew runActiveClient -PtelemetryEndpoint=https://127.0.0.1:8787/v1/snapshots
-```
+`-Ptelemetry` selects `https://127.0.0.1:8787/v1/snapshots` and `.gradle/telemetry-local/game-cacerts`. Explicit `-PtelemetryEndpoint` and `-PtelemetryTrustStore` values take precedence. Without the flag or an explicit endpoint, dev clients skip delivery.
 
 The game JVM must trust the receiver certificate. For a self-signed certificate, copy the game JDK's `lib/security/cacerts` to a local file and import the receiver certificate with `keytool -importcert -alias handycam-telemetry-loopback -file path/to/loopback.pem -keystore path/to/game-cacerts`. Add `-PtelemetryTrustStore=path/to/game-cacerts` to the Gradle command. Relative paths resolve from the repository root. When calling `gradlew.bat` from PowerShell, quote each complete `-Pname=value` argument, including `'-PtelemetryTrustStore=path/to/game-cacerts'`.
 
