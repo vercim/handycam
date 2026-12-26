@@ -118,9 +118,9 @@ public abstract class GameRendererMixin {
     @Unique
     private boolean handycam$stripVanillaFov() {
         //? if >=26.1 {
-        return !HandycamConfig.get().enableVanillaFov;
+        return HandycamConfig.get().suppressVanillaFov();
         //?} else {
-        /*return handycam$worldFov && !HandycamConfig.get().enableVanillaFov;
+        /*return handycam$worldFov && HandycamConfig.get().suppressVanillaFov();
         *///?}
     }
 }

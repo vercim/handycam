@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Fixes
+- Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
+
 ## [2.1.1] - 2026-12-26
 
 ### Config

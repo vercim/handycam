@@ -24,6 +24,7 @@ public abstract class HandsMixin {
     /*@Inject(method = "renderHandsWithItems", at = @At("HEAD"), cancellable = true)
     *///?}
     private void handycam$hideHands(CallbackInfo ci) {
-        if (HandycamConfig.get().hideHands) ci.cancel();
+        HandycamConfig cfg = HandycamConfig.get();
+        if (cfg.effectsEnabled && cfg.hideHands) ci.cancel();
     }
 }

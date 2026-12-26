@@ -113,6 +113,10 @@ public class HandycamConfig {
     public float   explosionMaxDistance = 20.0f;
     public float   explosionDecay       = 0.8f;
 
+    public boolean suppressVanillaFov() {
+        return effectsEnabled && !enableVanillaFov;
+    }
+
     public static HandycamConfig get() {
         if (instance == null) instance = new HandycamConfig();
         return instance;

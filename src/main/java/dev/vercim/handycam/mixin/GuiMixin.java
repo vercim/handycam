@@ -48,6 +48,7 @@ public abstract class GuiMixin {
         if (Minecraft.getInstance().options.getCameraType() != CameraType.FIRST_PERSON) return;
 
         HandycamConfig cfg = HandycamConfig.get();
+        if (!cfg.effectsEnabled) return;
         if (cfg.hideCrosshair) {
             ci.cancel();
             return;
