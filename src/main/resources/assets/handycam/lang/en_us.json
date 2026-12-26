@@ -17,18 +17,6 @@
   "handycam.config.category.bow_crossbow": "Bow & Crossbow",
   "handycam.config.category.explosions": "Explosions and Lightning",
 
-  "handycam.config.group.forwardTilt": "Forward & Back",
-  "handycam.config.group.strafeTilt": "Sideways",
-  "handycam.config.group.breath": "Breathing",
-  "handycam.config.group.idle": "Idle",
-  "handycam.config.group.jump": "Jump",
-  "handycam.config.group.landing": "Landing",
-  "handycam.config.group.crouch": "Crouch",
-  "handycam.config.group.cameraSway": "Camera",
-  "handycam.config.group.crosshairDrift": "Crosshair",
-  "handycam.config.group.hit": "Hand Swing",
-  "handycam.config.group.damage": "Damage",
-
   "handycam.config.effects_enabled": "Handycam Effects",
   "handycam.config.effects_enabled.tooltip": "Toggle with F10.",
   "handycam.config.disable_in_creative_flight": "Pause Effects in Creative Flight",
