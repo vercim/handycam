@@ -95,11 +95,11 @@ Packaged JARs use the production receiver by default. To override it at build ti
 For a Gradle client, use Node.js 24 and run `npm ci` once in `telemetrika/worker`. With sibling checkouts and TLS files in `.gradle/telemetry-local/`, run these commands in separate terminals. Enable **General → Telemetry** in Handycam.
 
 1. From `telemetrika/worker`, run `npm run dev:https`. The [receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#run-handycam-locally) uses `loopback-key.pem` and `loopback.pem`. Configure PostHog in `.dev.vars`. If absent, the command loads `.env.production` when available. Events reach the configured project without the statistics marker.
-2. From Handycam, run `.\gradlew.bat runActiveClient -Ptelemetry` (Windows) or `./gradlew runActiveClient -Ptelemetry` (macOS/Linux).
+2. From Handycam, run `.\gradlew.bat runActiveClient` (Windows) or `./gradlew runActiveClient` (macOS/Linux).
 
-`-Ptelemetry` selects `https://127.0.0.1:8787/v1/snapshots` and `.gradle/telemetry-local/game-cacerts`. Explicit `-PtelemetryEndpoint` and `-PtelemetryTrustStore` values take precedence. Without the flag or an explicit endpoint, dev clients skip delivery.
+`runClient` and `runActiveClient` default to `https://127.0.0.1:8787/v1/snapshots`. Use `-Ptelemetry=false` to skip delivery or `-PtelemetryEndpoint=https://127.0.0.1:PORT/v1/snapshots` to override the endpoint. Gradle uses `.gradle/telemetry-local/game-cacerts` when present for this loopback address, otherwise the JVM truststore applies. An explicit `-PtelemetryTrustStore` must exist.
 
-Check for `Ready on https://127.0.0.1:8787` before launching. Plain `npm run dev` serves HTTP for curl checks. If the HTTPS port differs, add `-PtelemetryEndpoint=https://127.0.0.1:PORT/v1/snapshots` with the printed port alongside `-Ptelemetry`.
+The game starts even if the Worker is offline. When delivery is due, a failed connection triggers retries after 5 and then 30 minutes. After three failures delivery stops until restart. There is no production fallback. Plain `npm run dev` serves HTTP for curl checks.
 
 The Gradle shortcut sets the same JVM override as the packaged JAR test below. Both use `config/handycam-telemetry-test/telemetrika/` within the game profile. Switching between override URLs keeps that profile's UUID and seven-day timer.
 
@@ -126,7 +126,7 @@ In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `
 
 | Task | What it does |
 |---|---|
-| `runActiveClient` | Runs the active client. Add [`-Ptelemetry`](#test-telemetry-locally) for the local HTTPS Worker |
+| `runActiveClient` | Runs the active client with [local telemetry](#test-telemetry-locally) by default |
 | `buildActive` | Builds the active target |
 | `buildAndCollect` | Builds every target and collects release JARs in `build/libs/` |
 | `:<target>:build` | Builds one target explicitly (useful when investigating loader integration) |

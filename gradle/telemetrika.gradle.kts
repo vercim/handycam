@@ -18,12 +18,14 @@ val telemetryEndpoint = providers.gradleProperty("telemetrikaEndpoint").orElse("
 dependencies.add("compileOnly", coreClasses)
 
 tasks.withType<JavaExec>().matching { it.name == "runClient" }.configureEach {
-    val local = providers.gradleProperty("telemetry").orNull in listOf("", "true")
+    val enabled = providers.gradleProperty("telemetry").orNull != "false"
     val endpoint = providers.gradleProperty("telemetryEndpoint").orNull
-        ?: if (local) "https://127.0.0.1:8787/v1/snapshots" else ""
+        ?: if (enabled) "https://127.0.0.1:8787/v1/snapshots" else ""
     systemProperty("handycam.telemetry.endpoint", endpoint)
     val store = providers.gradleProperty("telemetryTrustStore").orNull
-        ?: if (local) ".gradle/telemetry-local/game-cacerts" else null
+        ?: ".gradle/telemetry-local/game-cacerts".takeIf {
+            endpoint.startsWith("https://127.0.0.1:") && rootProject.file(it).isFile
+        }
     store?.let { path ->
         val trustStore = rootProject.file(path)
         require(trustStore.isFile) { "telemetryTrustStore does not point to a file: $trustStore" }
