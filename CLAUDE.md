@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabric + NeoForge, Java 21, Mojang mappings, one shared source tree built with Stonecutter.
+Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabric, Forge and NeoForge, Java 17/21/25, Mojang mappings, one shared source tree built with Stonecutter.
 
 `AGENTS.md` is a symlink to this file.
 
