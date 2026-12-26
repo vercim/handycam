@@ -1,7 +1,6 @@
 ## [Unreleased]
 
 ### Config
-- The sidebar now shows a color-coded tree of sections, groups and visible settings. Select a setting to jump to it.
 - Clarified setting names and shortened tooltips in English and Russian.
 - General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
 
