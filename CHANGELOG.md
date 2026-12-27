@@ -1,19 +1,18 @@
-## [Unreleased]
+## [2.1.1] - 2026-12-27
 
 ### Config
-- Moved the turn tilt limit to `maxTurnRoll` in `handycam.json`. Existing values are preserved.
-- Removed four redundant tooltips for eating, drinking, explosions and lightning. Experimental tooltips now start with “Experimental!” in English and “Эксперимент!” in Russian.
+- Moved the turn tilt limit to `maxTurnRoll` in `handycam.json`.
+- Removed four redundant tooltips for eating, drinking, explosions and lightning.
 - Clarified camera tilt, lead and lag, and crosshair motion in Mouse & Crosshair. Sliders now show percentages, with 100% as the default.
 - Removed redundant tooltips from repeated angle, strength, frequency and recovery sliders.
 - Turn on Disable Vanilla FOV Effects to suppress vanilla FOV changes such as sprinting and drawing a bow.
-- Updated English and Russian setting names and tooltips to explain each effect on its own.
-- General now contains only Handycam Effects and Global Intensity. The other six settings moved to Advanced, directly below General.
-- Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.
+- Updated settings names and tooltips to explain each effect on its own.
+- General now contains only Effects Toggle and Global Intensity. The other settings moved to Advanced.
+- Replaced the beta labels on experimental settings with [E].
 - Added Hide Hands under General to hide both hands and held items in first person.
-- Combined front and rear camera effects into one toggle. It starts enabled if either view previously had effects enabled.
-- Added Advanced Settings to show per-effect intensity and decay controls. Global intensity stays visible.
-- Moved noise detail, vertical walking bounce and crosshair shrink amount to handycam.json. Custom values are preserved.
-- Shortened the default shake after jumps, damage and explosions.
+- Combined front and rear camera effects into one toggle.
+- Added Advanced Settings to show per-effect intensity and decay controls.
+- Moved noise detail, vertical walking bounce and crosshair shrink amount to handycam.json.
 - Added Hide Crosshair under General to hide the crosshair and its attack indicator while keeping the rest of the HUD visible.
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
@@ -22,7 +21,6 @@
 - Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
 - Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 - Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.
-- Shared shake settings remain available when lightning is enabled and explosions are off.
 - Added a translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
 
 ## [2.1.0-beta] - 2026-10-16
