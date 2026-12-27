@@ -1,11 +1,9 @@
 package dev.vercim.handycam.config;
 
-import java.util.List;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
 import me.shedaniel.clothconfig2.api.ConfigEntryBuilder;
 import me.shedaniel.clothconfig2.api.Requirement;
-import me.shedaniel.clothconfig2.gui.entries.BooleanListEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -541,34 +539,11 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.explosionMaxDistance = denorm(v, 20f))
             .build());
 
-        for (ConfigCategory category : List.of(general, advancedCategory, tilt, idle, movement, jump,
-                mouse, eat, hit, bow, explosion)) {
-            for (Object entry : category.getEntries()) {
-                if (entry instanceof BooleanListEntry toggle) addSidebarLink(toggle);
-            }
-        }
-
         //? if >=1.21 {
         builder.setDefaultBackgroundTexture(null);
         //?}
         builder.setSavingRunnable(saveCallback);
 
         return builder.build();
-    }
-
-    private static void addSidebarLink(BooleanListEntry toggle) {
-        // Cloth uses an empty list for a clickable leaf and null to skip the entry.
-        Requirement visible = toggle.getDisplayRequirement();
-        toggle.setReferenceProviderEntries(visible == null || visible.check() ? List.of() : null);
-        if (visible == null) return;
-
-        toggle.setDisplayRequirement(() -> {
-            boolean show = visible.check();
-            if (show != (toggle.getReferenceProviderEntries() != null)) {
-                toggle.setReferenceProviderEntries(show ? List.of() : null);
-                toggle.requestReferenceRebuilding();
-            }
-            return show;
-        });
     }
 }

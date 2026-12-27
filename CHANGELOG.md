@@ -1,18 +1,13 @@
 ## [Unreleased]
 
-### Config
-- Hid the scrollbar in the settings sidebar. Use the mouse wheel to scroll through the links.
-
 ### Overall
 - Added a Russian translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
 
 ## [2.1.1] - 2026-12-26
 
 ### Config
-- Removed dashes from sidebar heading labels and made toggle links translucent until hovered.
 - Removed four redundant tooltips for eating, drinking, explosions and lightning. Experimental tooltips now start with “Experimental!” in English and “Эксперимент!” in Russian.
 - Clarified camera tilt, lead and lag, and crosshair motion in Mouse & Crosshair. Sliders now show percentages, with 100% as the default.
-- Select a toggle in the sidebar to jump to its settings.
 - Removed redundant tooltips from repeated angle, strength, frequency and recovery sliders.
 - Turn on Disable Vanilla FOV Effects to suppress vanilla FOV changes such as sprinting and drawing a bow.
 - Updated English and Russian setting names and tooltips to explain each effect on its own.
