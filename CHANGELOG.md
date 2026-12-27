@@ -1,5 +1,8 @@
 ## [Unreleased]
 
+### Config
+- Hid the scrollbar in the settings sidebar. Use the mouse wheel to scroll through the links.
+
 ### Overall
 - Added a Russian translation of the Handycam description in Mod Menu on Fabric.
 
