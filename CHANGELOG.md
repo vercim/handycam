@@ -22,6 +22,7 @@
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
 ### Fixes
+- Sidebar links now center the selected section heading, even when some settings are hidden.
 - Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
 - Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 - Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.

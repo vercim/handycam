@@ -113,7 +113,7 @@ Camera, FOV, crosshair (`Hud`), key mapping, and NeoForge entry points are uncha
 - The new render backend logs `SurfaceException: Cannot acquire minimized window` while the game window is minimized; harmless.
 
 #### Verified
-- 2026-12-27, mod 2.1.1 (packaged Fabric JAR, clean profile): verified that the Russian settings sidebar shows only the 11 category links with Cloth Config 26.3.159.
+- 2026-12-27, mod 2.1.1 (packaged Fabric JAR, clean profiles): verified that all 11 sidebar links center their headings with Cloth Config 26.3.159. Tested Russian defaults and English with Advanced Settings and Hide Crosshair enabled.
 - 2026-10-15, mod 2.1.0 (dev build): see the 1.21.4 entry for the checks run; Fabric ☑ NeoForge ☑. Left clicks sent to the game window triggered the new swing detection on both loaders. Packaged-JAR gameplay in a clean profile: ☐
 
 ### MC 26.2 — Fabric / NeoForge
