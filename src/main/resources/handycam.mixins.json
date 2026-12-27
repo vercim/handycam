@@ -7,8 +7,6 @@
     "AbstractClientPlayerMixin",
     "CameraAccessor",
     "CameraMixin",
-    "CategoryReferenceMixin",
-    "CategoryTextEntryAccessor",
     "ClientPacketListenerMixin",
     "GameRendererMixin",
     "GuiMixin",
