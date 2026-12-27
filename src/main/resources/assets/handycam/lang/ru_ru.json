@@ -38,7 +38,7 @@
   "handycam.config.advanced_settings": "Расширенные настройки",
   "handycam.config.advanced_settings.tooltip": "Показывает ползунки силы и затухания эффектов.",
   "handycam.config.telemetry_enabled": "Телеметрия",
-  "handycam.config.telemetry_enabled.tooltip": "Отправляет случайный идентификатор установки, данные о версиях и часть настроек камеры при первом запуске и затем раз в неделю.",
+  "handycam.config.telemetry_enabled.tooltip": "Отправляет данные и часть настроек раз в неделю.",
 
   "handycam.config.forward_tilt_enabled": "Наклон вперёд и назад",
   "handycam.config.forward_tilt_enabled.tooltip": "Камера наклоняется при движении вперёд и назад.",
