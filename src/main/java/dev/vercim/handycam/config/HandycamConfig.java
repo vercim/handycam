@@ -11,7 +11,7 @@ import java.nio.file.Path;
 
 public class HandycamConfig {
 
-    private static final int CURRENT_VERSION = 4;
+    private static final int CURRENT_VERSION = 5;
 
     private static final Gson GSON = new GsonBuilder()
             .setPrettyPrinting()
@@ -22,11 +22,14 @@ public class HandycamConfig {
 
     public int configVersion = 0;
 
+    public boolean advancedSettings          = false;
     public boolean effectsEnabled            = true;
     public boolean disableInCreativeFlight   = true;
     public boolean enableEffectsThirdPerson  = false;
-    public boolean enableEffectsSecondPerson = false;
+    private Boolean enableEffectsSecondPerson;
     public boolean enableVanillaFov          = true;
+    public boolean hideCrosshair             = false;
+    public boolean hideHands                 = false;
 
     public float masterIntensity = 1.6f;
     public int   noiseOctaves    = 4;
@@ -53,7 +56,7 @@ public class HandycamConfig {
 
     public boolean damageEnabled   = true;
     public float   damageIntensity = 2.0f;
-    public float   damageDecay     = 1.2f;
+    public float   damageDecay     = 1.5f;
 
     public float   turnSway           = 0.096f;
     public float   maxTurnRoll        = 3.0f;
@@ -66,7 +69,7 @@ public class HandycamConfig {
 
     public boolean jumpEnabled   = true;
     public float   jumpIntensity = 4.1f;
-    public float   jumpDecay     = 5.1f;
+    public float   jumpDecay     = 6.0f;
 
     public boolean strafeTiltEnabled   = true;
     public float   strafeTiltIntensity = 2.4f;
@@ -108,7 +111,11 @@ public class HandycamConfig {
     public boolean lightningEnabled     = true;
     public float   explosionIntensity   = 1.5f;
     public float   explosionMaxDistance = 20.0f;
-    public float   explosionDecay       = 0.6f;
+    public float   explosionDecay       = 0.8f;
+
+    public boolean suppressVanillaFov() {
+        return effectsEnabled && !enableVanillaFov;
+    }
 
     public static HandycamConfig get() {
         if (instance == null) instance = new HandycamConfig();
@@ -148,6 +155,13 @@ public class HandycamConfig {
         }
         if (configVersion < 4) {
             if (sameValue(masterIntensity, 2.0f)) masterIntensity = 1.6f;
+        }
+        if (configVersion < 5) {
+            enableEffectsThirdPerson |= Boolean.TRUE.equals(enableEffectsSecondPerson);
+            enableEffectsSecondPerson = null;
+            if (sameValue(jumpDecay, 5.1f)) jumpDecay = 6.0f;
+            if (sameValue(damageDecay, 1.2f)) damageDecay = 1.5f;
+            if (sameValue(explosionDecay, 0.6f)) explosionDecay = 0.8f;
         }
         configVersion = CURRENT_VERSION;
     }

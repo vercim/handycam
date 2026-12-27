@@ -16,6 +16,7 @@ public final class CameraShakeSystem {
     private static final BowShotLayer        BOW       = new BowShotLayer();
     private static final ExplosionShakeLayer EXPLOSION = new ExplosionShakeLayer();
     private static final EatSwayLayer        EAT       = new EatSwayLayer();
+    private static final MouseLeadLayer      MOUSE_LEAD = new MouseLeadLayer();
 
     private static final List<ShakeLayer> LAYERS = List.of(
         new BreathLayer(),
@@ -24,7 +25,7 @@ public final class CameraShakeSystem {
         new StrafeTiltLayer(),
         new ForwardTiltLayer(),
         new CrouchShakeLayer(),
-        new MouseLeadLayer(),
+        MOUSE_LEAD,
         EAT,
         JUMP,
         LANDING,
@@ -144,9 +145,13 @@ public final class CameraShakeSystem {
         float dt;
         if (lastFrameNano < 0L) {
             dt = 1f / 60f;
+            MOUSE_LEAD.reset();
         } else {
             dt = (now - lastFrameNano) / 1_000_000_000f;
-            if (dt > 0.1f) dt = 0.1f;
+            if (dt > 0.1f) {
+                dt = 0.1f;
+                MOUSE_LEAD.reset();
+            }
             if (dt < 0.001f) dt = 0.001f;
         }
         lastFrameNano = now;
@@ -158,6 +163,7 @@ public final class CameraShakeSystem {
         HandycamConfig cfg = HandycamConfig.get();
         if (!cfg.effectsEnabled) {
             lastComputedOffset = CameraOffset.ZERO;
+            MOUSE_LEAD.reset();
             return CameraOffset.ZERO;
         }
         float blendTarget = ((cfg.disableInCreativeFlight && state.isCreativeFlying) || state.isSleeping) ? 0f : 1f;
@@ -169,9 +175,11 @@ public final class CameraShakeSystem {
 
         if (fadeBlend == 0f) {
             lastComputedOffset = CameraOffset.ZERO;
+            MOUSE_LEAD.reset();
             return CameraOffset.ZERO;
         }
 
+        if (cfg.mouseLeadEnabled && !state.isSleeping) MOUSE_LEAD.sampleRotation(player, dt);
         float[] s = scratch;
         s[0] = 0f; s[1] = 0f; s[2] = 0f; s[3] = 0f;
         for (ShakeLayer layer : LAYERS) {

@@ -20,7 +20,7 @@ public abstract class AbstractClientPlayerMixin {
     /*@Inject(method = "getFieldOfViewModifier", at = @At("RETURN"), cancellable = true)
     private void handycam$blockDynamicFov(CallbackInfoReturnable<Float> cir) {
     *///?}
-        if (HandycamConfig.get().enableVanillaFov) return;
+        if (!HandycamConfig.get().suppressVanillaFov()) return;
 
         AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
         boolean spyglass = self.isScoping() && Minecraft.getInstance().options.getCameraType().isFirstPerson();

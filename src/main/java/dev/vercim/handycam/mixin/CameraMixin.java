@@ -5,9 +5,7 @@ import dev.vercim.handycam.camera.CameraShakeSystem;
 import dev.vercim.handycam.config.HandycamConfig;
 import net.minecraft.client.Camera;
 //? if >=26.1 {
-import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
-import net.minecraft.client.Minecraft;
 //?}
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.util.Mth;
@@ -34,8 +32,7 @@ public abstract class CameraMixin {
         // The camera also updates without a level (title screen), where the partial tick cannot be read.
         if (!(camera.entity() instanceof LocalPlayer)) return;
 
-        CameraType cameraType = Minecraft.getInstance().options.getCameraType();
-        handycam$apply(camera.entity(), camera.isDetached(), cameraType.isMirrored(),
+        handycam$apply(camera.entity(), camera.isDetached(),
                        camera.getCameraEntityPartialTicks(deltaTracker));
     }
     //?} else if >=1.21.11 {
@@ -43,19 +40,19 @@ public abstract class CameraMixin {
     private void handycam$applyShake(Level level, Entity entity,
                                       boolean detached, boolean thirdPersonReverse,
                                       float partialTick, CallbackInfo ci) {
-        handycam$apply(entity, detached, thirdPersonReverse, partialTick);
+        handycam$apply(entity, detached, partialTick);
     }
     *///?} else {
     /*@Inject(method = "setup", at = @At("TAIL"))
     private void handycam$applyShake(BlockGetter level, Entity entity,
                                       boolean detached, boolean thirdPersonReverse,
                                       float partialTick, CallbackInfo ci) {
-        handycam$apply(entity, detached, thirdPersonReverse, partialTick);
+        handycam$apply(entity, detached, partialTick);
     }
     *///?}
 
     @Unique
-    private void handycam$apply(Entity entity, boolean detached, boolean thirdPersonReverse, float partialTick) {
+    private void handycam$apply(Entity entity, boolean detached, float partialTick) {
         //? if <1.21 {
         /*CameraShakeSystem.setViewRoll(0f);
         *///?}
@@ -63,14 +60,8 @@ public abstract class CameraMixin {
 
         HandycamConfig cfg = HandycamConfig.get();
 
-        boolean isFirstPerson  = !detached;
-        boolean isThirdPerson  = detached && !thirdPersonReverse;
-        boolean isSecondPerson = detached && thirdPersonReverse;
-
-        boolean applyEffects = isFirstPerson
-                || (isSecondPerson && cfg.enableEffectsSecondPerson)
-                || (isThirdPerson  && cfg.enableEffectsThirdPerson);
-        if (!applyEffects) return;
+        boolean isFirstPerson = !detached;
+        if (detached && !cfg.enableEffectsThirdPerson) return;
 
         CameraOffset offset = CameraShakeSystem.computeFrame(player, partialTick);
 

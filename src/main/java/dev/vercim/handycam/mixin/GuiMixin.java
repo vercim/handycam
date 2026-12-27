@@ -35,19 +35,25 @@ public abstract class GuiMixin {
     @Unique private boolean handycam$pushed = false;
 
     //? if >=26.1 {
-    @Inject(method = "extractCrosshair", at = @At("HEAD"))
+    @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
     private void handycam$crosshairPush(GuiGraphicsExtractor graphics, DeltaTracker tracker, CallbackInfo ci) {
     //?} else if >=1.21 {
-    /*@Inject(method = "renderCrosshair", at = @At("HEAD"))
+    /*@Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
     private void handycam$crosshairPush(GuiGraphics graphics, DeltaTracker tracker, CallbackInfo ci) {
     *///?} else {
-    /*@Inject(method = "renderCrosshair", at = @At("HEAD"))
+    /*@Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
     private void handycam$crosshairPush(GuiGraphics graphics, CallbackInfo ci) {
     *///?}
         handycam$pushed = false;
         if (Minecraft.getInstance().options.getCameraType() != CameraType.FIRST_PERSON) return;
 
         HandycamConfig cfg = HandycamConfig.get();
+        if (!cfg.effectsEnabled) return;
+        if (cfg.hideCrosshair) {
+            ci.cancel();
+            return;
+        }
+
         float ox = cfg.mouseLeadEnabled ? CrosshairSwaySystem.offsetX : 0f;
         float oy = cfg.mouseLeadEnabled ? CrosshairSwaySystem.offsetY : 0f;
         ox += CrosshairSwaySystem.drawCompX + CrosshairSwaySystem.eatCompX;

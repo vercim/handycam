@@ -73,7 +73,7 @@ For each new version, after adding the target:
 - Explosion packet accessors and `LightningBolt` tick hook still match the mixins.
 - Express differences with narrow Stonecutter conditions, not copied files.
 - Mixin config registered for both loaders in the packaged JAR.
-- Test first/second/third-person camera, damage shake, bow and crossbow recoil, creative-flight fade-out, FOV override (`enableVanillaFov = false`), crosshair offset (mouse lead and bow draw shrink).
+- Test first-person and both detached third-person views (they share one effects toggle), damage shake, bow and crossbow recoil, creative-flight fade-out, FOV override (`enableVanillaFov = false` while effects are enabled), crosshair offset (mouse lead and bow draw shrink).
 - Add the target to CI artifact validation (it counts targets automatically) and to the release acceptance matrix.
 - Fill this file's entry for the version; add a `CHANGELOG.md` line under `Compatibility`.
 
@@ -104,6 +104,8 @@ NeoForge metadata pins Minecraft to `[26.3,26.3.1)` and Cloth Config to `[26.3,)
 |---|---|---|---|
 | Swing state of `LivingEntity` | public fields `swinging`, `swingTime` (the hit shake fires when `swinging && swingTime == 0`) | private `SwingState` behind `isSwinging()`, `getSwingAnimation(float)` and `getCurrentSwing()`; the first tick of a swing is read as a rising edge of `isSwinging()` or a drop of `getSwingAnimation(1f)` (restart mid-animation) | `camera/CameraShakeSystem.java` (`swingStarted`), `//? if >=26.3` |
 
+`HandsMixin` targets `ItemInHandRenderer.renderHandsWithItems` through 26.1.2, `ItemInHandRenderer.submitHandsWithItems` on 26.2, and `FirstPersonHandsAndItemsRenderer.submitHandsWithItems` on 26.3. The callback takes only `CallbackInfo` to accommodate the different hand render arguments.
+
 Camera, FOV, crosshair (`Hud`), key mapping, and NeoForge entry points are unchanged from 26.2.
 
 #### Quirks
@@ -111,6 +113,7 @@ Camera, FOV, crosshair (`Hud`), key mapping, and NeoForge entry points are uncha
 - The new render backend logs `SurfaceException: Cannot acquire minimized window` while the game window is minimized; harmless.
 
 #### Verified
+- 2026-12-27, mod 2.1.1 (packaged Fabric JAR, clean profile): verified that the Russian settings sidebar shows only the 11 category links with Cloth Config 26.3.159.
 - 2026-10-15, mod 2.1.0 (dev build): see the 1.21.4 entry for the checks run; Fabric ☑ NeoForge ☑. Left clicks sent to the game window triggered the new swing detection on both loaders. Packaged-JAR gameplay in a clean profile: ☐
 
 ### MC 26.2 — Fabric / NeoForge
@@ -186,7 +189,7 @@ NeoForge metadata pins Minecraft to `[26.1,26.1.1)` and Cloth Config to `[26.1,)
 #### API differences (vs. 1.21.11)
 | Area | 1.21.11 | 26.1 | Where / condition |
 |---|---|---|---|
-| Camera hook | `Camera.setup(Level, Entity, boolean, boolean, float)` at `TAIL` | `Camera.update(DeltaTracker)` at `TAIL`; entity via `entity()`, perspective via `isDetached()` and `CameraType.isMirrored()`, partial tick via `getCameraEntityPartialTicks(DeltaTracker)` | `mixin/CameraMixin.java`, `//? if >=26.1` |
+| Camera hook | `Camera.setup(Level, Entity, boolean, boolean, float)` at `TAIL` | `Camera.update(DeltaTracker)` at `TAIL`; entity via `entity()`, first-person versus any detached view via `isDetached()`, partial tick via `getCameraEntityPartialTicks(DeltaTracker)` | `mixin/CameraMixin.java`, `//? if >=26.1` |
 | Applying the shake | mutate `Camera.rotation` in place | the view-rotation matrix is cached (`matrixPropertiesDirty`) and `forwards` / `up` / `left` derive from yaw/pitch: call `setRotation(yRot + yaw, xRot - pitch)` (it invalidates the cache and refreshes the vectors), then add the roll to the quaternion | `mixin/CameraMixin.java`, `mixin/CameraAccessor.java` |
 | FOV pipeline | `GameRenderer.getFov(Camera, float, boolean)`, `getProjectionMatrix(float)` | moved into `Camera`: `calculateFov(float)` → `modifyFovBasedOnDeathOrFluid(float, float)` (same `isDeadOrDying()` and `Mth.lerp(FFF)F` calls, single `lerp`), world projection through `setupPerspective(zNear, zFar, fov, width, height)`; the hand has its own `calculateHudFov` | `mixin/GameRendererMixin.java` (targets `Camera` from 26.1) |
 | Crosshair | `Gui.renderCrosshair(GuiGraphics, DeltaTracker)` | `Gui.extractCrosshair(GuiGraphicsExtractor, DeltaTracker)` | `mixin/GuiMixin.java`, `//? if >=26.1` |
@@ -301,6 +304,10 @@ NeoForge metadata pins Minecraft to `[1.21.4,1.21.5)` and Cloth Config to `[17,)
 
 ### MC 1.20.1 — Fabric / Forge
 
+On Forge, Cloth Config 11.1.136 draws tooltips before the globalized screen clips its sidebar. Buffered text can disappear while the background stays visible. `ForgeConfigTooltipMixin` defers Handycam tooltips to `Screen.renderWithTooltip` after the sidebar.
+
+Forge's `ModListScreen.updateCache` reads `IModInfo.getDescription()` directly. The Forge-only mixin uses NeoForge's older `fml.menu.mods.info.description.handycam` key for Handycam. NeoForge reads this key through 26.1.2 and uses `neoforge.screen.mods.info.description.handycam` from 26.2.
+
 Targets: `1.20.1-fabric`, `1.20.1-forge` · first mod version: 2.1.0-beta · date: 2026-10-15 · the only Forge target; built with `build.forge.gradle.kts` (ModDevGradle Legacy).
 
 #### Dependencies
@@ -363,8 +370,8 @@ NeoForge metadata also pins Minecraft to `[1.21.1,1.21.2)` and Cloth Config to `
 | `Camera.setup()` | `(BlockGetter, Entity, boolean detached, boolean thirdPersonReverse, float partialTick)`; injected at `TAIL`. `detached` separates first-person; `thirdPersonReverse` separates back vs. front third-person |
 | `Camera` fields | `xRot`, `yRot` (degrees), `rotation` (`org.joml.Quaternionf`, mutate in place) via `@Accessor` |
 | `Camera.move()` | `move(float distanceOffset, float verticalOffset, float horizontalOffset)` via `@Invoker`; never write `Camera.position` directly |
-| `GameRenderer.getFov()` | `(Camera, float, boolean)`; return type `double` → `CallbackInfoReturnable<Double>`; injected at `HEAD` only. `enableVanillaFov = false` redirects `LivingEntity.isDeadOrDying()` and `Mth.lerp(DDD)D` (underwater) inside it; do not override its return value, that kills the spyglass and Zoomify (`@ModifyReturnValue` at `RETURN`) |
-| `AbstractClientPlayer.getFieldOfViewModifier()` | `()F`, injected at `RETURN`, cancellable; vanilla returns `0.1` for the first-person spyglass (`isScoping()`), otherwise the sprint/speed/bow/flying product. With `enableVanillaFov = false` the mixin replaces the result with `1` unless the spyglass is active |
+| `GameRenderer.getFov()` | `(Camera, float, boolean)`; return type `double` → `CallbackInfoReturnable<Double>`; injected at `HEAD` only. With effects enabled and `enableVanillaFov = false`, redirects `LivingEntity.isDeadOrDying()` and `Mth.lerp(DDD)D` (underwater) inside it; do not override its return value, that kills the spyglass and Zoomify (`@ModifyReturnValue` at `RETURN`) |
+| `AbstractClientPlayer.getFieldOfViewModifier()` | `()F`, injected at `RETURN`, cancellable; vanilla returns `0.1` for the first-person spyglass (`isScoping()`), otherwise the sprint/speed/bow/flying product. With effects enabled and `enableVanillaFov = false` the mixin replaces the result with `1` unless the spyglass is active |
 | `GameRenderer.getProjectionMatrix()` | `(double fov)` → `Matrix4f`; injected at `HEAD` to read the final world FOV (spyglass and zoom mods already applied), paired with a `getFov` `HEAD` hook that flags the `useFov == true` call |
 | `Gui.renderCrosshair()` | `(GuiGraphics, DeltaTracker)`; `GuiGraphics.pose()` is a `PoseStack` (`pushPose()` / `popPose()`, 3D `translate` / `scale`) |
 | Explosions | `ClientPacketListener.handleExplosion(ClientboundExplodePacket)`; coordinates via `getX()`, `getY()`, `getZ()` |

@@ -5,31 +5,60 @@ import dev.vercim.handycam.camera.CrosshairSwaySystem;
 import dev.vercim.handycam.camera.PlayerState;
 import dev.vercim.handycam.camera.ShakeLayer;
 import dev.vercim.handycam.config.HandycamConfig;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.util.Mth;
+
+import java.lang.ref.WeakReference;
 
 public class MouseLeadLayer implements ShakeLayer {
+
+    private WeakReference<LocalPlayer> previousPlayer = new WeakReference<>(null);
+    private float previousYaw;
+    private float previousPitch;
+    private float frameYaw;
+    private float framePitch;
 
     private float smoothYaw   = 0f;
     private float smoothPitch = 0f;
 
     private float smoothVertical = 0f;
 
+    public void sampleRotation(LocalPlayer player, float dt) {
+        float yaw = player.getYRot();
+        float pitch = player.getXRot();
+        if (previousPlayer.get() != player) {
+            reset();
+            previousPlayer = new WeakReference<>(player);
+        } else {
+            // Keep the existing sensitivity in degrees per tick at any frame rate.
+            float scale = 0.05f / dt;
+            frameYaw = Mth.clamp(Mth.wrapDegrees(yaw - previousYaw) * scale, -20f, 20f);
+            framePitch = Mth.clamp((pitch - previousPitch) * scale, -20f, 20f);
+        }
+        previousYaw = yaw;
+        previousPitch = pitch;
+    }
+
+    public void reset() {
+        previousPlayer.clear();
+        frameYaw = framePitch = 0f;
+        smoothYaw = smoothPitch = smoothVertical = 0f;
+        CrosshairSwaySystem.offsetX = CrosshairSwaySystem.offsetY = 0f;
+    }
+
     @Override
     public CameraOffset compute(PlayerState state, float time, float dt) {
         HandycamConfig cfg = HandycamConfig.get();
 
-        if (!cfg.mouseLeadEnabled) {
-            smoothYaw      = 0f;
-            smoothPitch    = 0f;
-            smoothVertical = 0f;
-            CrosshairSwaySystem.offsetX = 0f;
-            CrosshairSwaySystem.offsetY = 0f;
+        if (!cfg.mouseLeadEnabled || state.isSleeping) {
+            reset();
             return CameraOffset.ZERO;
         }
 
         float tauMouse = cfg.mouseSwaySmoothing;
-        float aMouse   = 1f - (float) Math.exp(-dt / tauMouse);
-        smoothYaw   += (state.turnRate   - smoothYaw)   * aMouse;
-        smoothPitch += (state.pitchDelta - smoothPitch) * aMouse;
+        float aMouse = tauMouse <= 0f ? 1f : 1f - (float) Math.exp(-dt / tauMouse);
+        smoothYaw   += (frameYaw - smoothYaw) * aMouse;
+        smoothPitch += (framePitch - smoothPitch) * aMouse;
 
         float tauVert = 0.12f;
         float aVert   = 1f - (float) Math.exp(-dt / tauVert);

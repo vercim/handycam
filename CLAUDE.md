@@ -14,7 +14,7 @@ Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabr
 
 ## Current state
 
-- Version `2.1.0-beta` (`2.0.0-alpha` was the first Stonecutter release); last Architectury release is `1.3.2`.
+- Version `2.1.1` (`2.0.0-alpha` was the first Stonecutter release); last Architectury release is `1.3.2`.
 - Targets, declared once in `settings.gradle.kts`: Minecraft 1.20.1 on Fabric and Forge; 1.21.1, 1.21.4, 1.21.10, 1.21.11, 26.1, 26.1.2, 26.2, and 26.3 each on Fabric and NeoForge (18 in all). Per-target Java, Minecraft range, loader and library versions live in `versions/<target>/gradle.properties`. The `archive/<version>` git tags keep the final Architectury-era ports (1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1, 26.2) as read-only history; inspect one with `git checkout archive/<version>` or `git show archive/<version>:<path>`. Never add new long-lived version branches.
 - `vcsVersion = 26.3-fabric` (the newest target): commit with `.sc_active_version` set to `26.3-fabric`. When a newer target is added, move `vcsVersion` to it.
 
@@ -65,11 +65,12 @@ src/main/java/dev/vercim/handycam/
     CameraMixin.java               — injects pitch/yaw/roll/y offset into the vanilla camera (Camera.setup up to 1.21.11,
                                      Camera.update from 26.1; 1.20.1 writes xRot/yRot and hands the roll to GameRendererMixin)
     CameraAccessor.java            — @Accessor/@Invoker for Camera fields and move()/setRotation()
-    GameRendererMixin.java         — strips death/underwater FOV when enableVanillaFov=false; feeds ZoomCompensation
+    GameRendererMixin.java         — strips death/underwater FOV when effects are enabled and enableVanillaFov=false; feeds ZoomCompensation
                                      (targets GameRenderer up to 1.21.11, Camera from 26.1; also the 1.20.1 roll bridge)
-    AbstractClientPlayerMixin.java — zeroes the sprint/speed/bow FOV modifier when enableVanillaFov=false (spyglass kept)
+    AbstractClientPlayerMixin.java — zeroes the sprint/speed/bow FOV modifier when effects are enabled and enableVanillaFov=false (spyglass kept)
     GuiMixin.java                  — offsets/scales crosshair render per CrosshairSwaySystem (Gui up to 26.1, Hud from 26.2)
     ClientPacketListenerMixin.java — intercepts explosion packets → CameraShakeSystem.onExplosion()
+    HandsMixin.java                — hides first-person hands and held items
     LightningBoltMixin.java        — intercepts lightning tick → CameraShakeSystem.onLightning()
     LocalPlayerMixin.java          — intercepts item use completion → CameraShakeSystem.onItemEaten()
   fabric/client/                   — HandycamFabricClient (entry point, F10 key), HandycamModMenuIntegration,
@@ -100,11 +101,11 @@ Config is loaded on client start via `HandycamMod.initClient(configDir)`. The ef
 
 ## Camera and mixin rules
 
-- `CameraMixin` injects into `Camera.setup(...)` at `TAIL`. `detached` = not first-person; `thirdPersonReverse` distinguishes front from back third-person (second-person vs third-person config toggles).
+- `CameraMixin` injects into `Camera.setup(...)` at `TAIL`. `detached` = not first-person; both detached views share `enableEffectsThirdPerson`.
 - Rotation order matters: `rotateX(pitch)` → `rotateY(-yaw)` → `rotateZ(roll)`. Yaw is negated because Minecraft's Y-axis convention is inverted relative to JOML. Mutate `Camera.rotation` (a `Quaternionf`) in place; never reassign the reference.
 - Update the `xRot`/`yRot` scalars in first-person only, so the crosshair stays in sync.
 - Never write `Camera.position` directly; use `invokeMove()` (`@Invoker` in `CameraAccessor`), otherwise vanilla camera logic such as clip-to-block breaks.
-- With `enableVanillaFov = false`, vanilla FOV effects are removed at their source, never by overriding the `getFov` result, so the spyglass and zoom mods (Zoomify etc.) keep working: `AbstractClientPlayerMixin` returns `1` from `getFieldOfViewModifier` (sprint, speed, bow, flying) except for the first-person spyglass; `GameRendererMixin` redirects the death and underwater FOV steps inside `getFov`.
+- With effects enabled and `enableVanillaFov = false`, vanilla FOV effects are removed at their source, never by overriding the `getFov` result, so the spyglass and zoom mods (Zoomify etc.) keep working: `AbstractClientPlayerMixin` returns `1` from `getFieldOfViewModifier` (sprint, speed, bow, flying) except for the first-person spyglass; `GameRendererMixin` redirects the death and underwater FOV steps inside `getFov`. Turning effects off restores vanilla FOV handling.
 - `GameRendererMixin` also reads the final world FOV in `getProjectionMatrix` (`HEAD`) for `ZoomCompensation`; do not read zoom from the `getFov` return, the value there depends on mixin order with Zoomify and similar mods.
 - `GuiMixin` wraps `renderCrosshair` (HEAD push / TAIL pop) and skips the offset outside first-person.
 
@@ -120,7 +121,7 @@ Those rules describe the 1.21.x path (1.21.1 through 1.21.11). 26.1+ and 1.20.1 
 
 ## Config versioning
 
-`HandycamConfig.CURRENT_VERSION` is currently `4`. `migrate()` applies changes sequentially by `configVersion`; configs without the field deserialize to `0`.
+`HandycamConfig.CURRENT_VERSION` is currently `5`. `migrate()` applies changes sequentially by `configVersion`; configs without the field deserialize to `0`.
 
 To propagate a changed default to existing users, bump `CURRENT_VERSION` and add an `if (configVersion < N) { ... }` block in `migrate()`. Cosmetic default changes need no migration — just change the field initializer. Keep the config file name and format stable across releases.
 
