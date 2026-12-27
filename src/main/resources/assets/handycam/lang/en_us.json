@@ -34,7 +34,7 @@
   "handycam.config.hide_hands": "Hide Hands and Items",
   "handycam.config.hide_hands.tooltip": "Hides hands and held items in first person.",
   "handycam.config.telemetry_enabled": "Telemetry",
-  "handycam.config.telemetry_enabled.tooltip": "Send game and mod versions and some camera settings weekly",
+  "handycam.config.telemetry_enabled.tooltip": "Sends a random installation ID, version details and selected camera settings on first launch and then weekly.",
   "handycam.config.global_intensity": "Global Intensity",
   "handycam.config.global_intensity.tooltip": "Scales camera motion and crosshair drift together.",
   "handycam.config.advanced_settings": "Advanced Settings",

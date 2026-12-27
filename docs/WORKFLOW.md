@@ -204,7 +204,8 @@ Use a clean client profile each time.
 ## Release
 
 1. Update `mod_version` in `gradle.properties` and add its section to `CHANGELOG.md`.
-2. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Local builds already use this production endpoint. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
+2. Verify that the deployed [Telemetrika receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#deploy-the-handycam-production-receiver) accepts the `config_version` reported by Handycam. For 2.2.0-alpha the receiver must accept version 5 alongside version 4. An unsupported version returns HTTP 400 and the client stops delivery for that session.
+3. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Local builds already use this production endpoint. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
 
    ```powershell
    .\gradlew.bat buildAndCollect
@@ -213,7 +214,7 @@ Use a clean client profile each time.
    ```bash
    ./gradlew buildAndCollect
    ```
-3. Create and push the matching `v<mod_version>` tag.
+4. Create and push the matching `v<mod_version>` tag.
 
    ```bash
    git tag v<mod_version>

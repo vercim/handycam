@@ -98,7 +98,7 @@ Build scripts: `build.fabric.gradle.kts` (Loom via `loom-back-compat`: the remap
 
 **Update visual state variables (phase, blend, decay) in `compute()` with `dt`, not in `tick()`.**
 
-Config is loaded on client start via `HandycamMod.initClient(configDir)`. The effects toggle keybind is F10, registered separately per loader.
+Each loader calls `HandycamMod.initClient(configDir, loader, modVersion)` to load and migrate the config. The first client tick starts telemetry and client shutdown stops it. The effects toggle keybind is F10, registered separately per loader.
 
 ## Camera and mixin rules
 
