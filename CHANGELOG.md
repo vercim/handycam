@@ -4,7 +4,7 @@
 - Hid the scrollbar in the settings sidebar. Use the mouse wheel to scroll through the links.
 
 ### Overall
-- Added a Russian translation of the Handycam description in Mod Menu on Fabric.
+- Added a Russian translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
 
 ## [2.1.1] - 2026-12-26
 
