@@ -81,6 +81,10 @@ Likely trouble spots, in order: `Camera`, `Gui`, `GameRenderer` mixins; then `Pl
 
 ## Target entries
 
+### Cloth Config sidebar
+
+`ConfigSidebarMixin` adjusts the prefix and text color in `GlobalizedClothConfigScreen` for the Handycam settings screen. Cloth Config draws the sidebar with `GuiGraphics.drawString` returning `int` through 1.21.4 and `void` on 1.21.10 and 1.21.11. From 26.1 it uses `GuiGraphicsExtractor.text` in `extractRenderState`.
+
 ### MC 26.3 — Fabric / NeoForge
 
 Targets: `26.3-fabric`, `26.3-neoforge` · first mod version: 2.1.0-beta · date: 2026-10-15
@@ -113,6 +117,7 @@ Camera, FOV, crosshair (`Hud`), key mapping, and NeoForge entry points are uncha
 - The new render backend logs `SurfaceException: Cannot acquire minimized window` while the game window is minimized; harmless.
 
 #### Verified
+- 2026-12-27, mod 2.1.1 (packaged Fabric JAR, clean profile): opened the Russian settings screen and verified the sidebar headings and translucent toggle links with Cloth Config 26.3.159.
 - 2026-10-15, mod 2.1.0 (dev build): see the 1.21.4 entry for the checks run; Fabric ☑ NeoForge ☑. Left clicks sent to the game window triggered the new swing detection on both loaders. Packaged-JAR gameplay in a clean profile: ☐
 
 ### MC 26.2 — Fabric / NeoForge
