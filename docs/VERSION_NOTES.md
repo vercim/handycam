@@ -304,6 +304,8 @@ NeoForge metadata pins Minecraft to `[1.21.4,1.21.5)` and Cloth Config to `[17,)
 
 ### MC 1.20.1 — Fabric / Forge
 
+On Forge, Cloth Config 11.1.136 draws tooltips before the globalized screen clips its sidebar. Buffered text can disappear while the background stays visible. `ForgeConfigTooltipMixin` defers Handycam tooltips to `Screen.renderWithTooltip` after the sidebar.
+
 Forge's `ModListScreen.updateCache` reads `IModInfo.getDescription()` directly. The Forge-only mixin uses NeoForge's older `fml.menu.mods.info.description.handycam` key for Handycam. NeoForge reads this key through 26.1.2 and uses `neoforge.screen.mods.info.description.handycam` from 26.2.
 
 Targets: `1.20.1-fabric`, `1.20.1-forge` · first mod version: 2.1.0-beta · date: 2026-10-15 · the only Forge target; built with `build.forge.gradle.kts` (ModDevGradle Legacy).

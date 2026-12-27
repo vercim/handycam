@@ -78,11 +78,15 @@ tasks.processResources {
         "mixin_compatibility_level" to project.property("mixin_compatibility_level")
     )
     inputs.properties(metadata)
+    val forgeMixins = listOf("ForgeConfigTooltipMixin", "ForgeModListMixin")
+    inputs.property("forgeMixins", forgeMixins)
     filesMatching(listOf("META-INF/mods.toml", "handycam.mixins.json")) { expand(metadata) }
     // Forge 1.20.1 runs on SRG names, so the config must name the refmap the annotation processor writes; the
     // other loaders have no refmap and would warn about a missing one.
     filesMatching("handycam.mixins.json") {
-        filter { line -> if ("\"client\"" in line) line + "\n    \"ForgeModListMixin\"," else line }
+        filter { line ->
+            if ("\"client\"" in line) line + forgeMixins.joinToString("") { "\n    \"$it\"," } else line
+        }
         filter { line -> if ("\"package\"" in line) line + "\n  \"refmap\": \"handycam.refmap.json\"," else line }
     }
     exclude("fabric.mod.json", "META-INF/neoforge.mods.toml")
