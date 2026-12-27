@@ -7,7 +7,6 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
@@ -37,18 +36,13 @@ public abstract class CategoryReferenceMixin {
     }
 
     // Cloth's recursive entry type hides the concrete config entry types in the list.
-    @Unique
     @SuppressWarnings({"rawtypes", "unchecked"})
     private static int handycam$padEdges(ListWidget list, int target, int end) {
         if (target < 0) {
             list.children().add(0, new EmptyEntry(-target));
-        } else if (target > end) {
-            list.children().add(new EmptyEntry(target - end));
-        } else {
-            return target;
+            return 0;
         }
-        // Refresh the visible rows before Cloth clamps the animated scroll target.
-        list.tickList();
-        return Math.max(0, target);
+        if (target > end) list.children().add(new EmptyEntry(target - end));
+        return target;
     }
 }

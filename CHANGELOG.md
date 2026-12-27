@@ -1,12 +1,7 @@
 ## [Unreleased]
 
-### Overall
-- Moved the turn tilt limit to `maxTurnRoll` in `handycam.json`. Existing values are preserved.
-- Added a Russian translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
-
-## [2.1.1] - 2026-12-26
-
 ### Config
+- Moved the turn tilt limit to `maxTurnRoll` in `handycam.json`. Existing values are preserved.
 - Removed four redundant tooltips for eating, drinking, explosions and lightning. Experimental tooltips now start with “Experimental!” in English and “Эксперимент!” in Russian.
 - Clarified camera tilt, lead and lag, and crosshair motion in Mouse & Crosshair. Sliders now show percentages, with 100% as the default.
 - Removed redundant tooltips from repeated angle, strength, frequency and recovery sliders.
@@ -23,11 +18,12 @@
 - Moved all settings to one scrollable page with a sidebar for category navigation.
 
 ### Fixes
-- Sidebar links now center the selected section heading, even when some settings are hidden.
+- Fixed jerky crosshair movement at low smoothing settings by tracking mouse turns every frame.
 - Drawing a bow no longer suppresses breathing or idle motion when bow effects are disabled.
 - Turning effects off with F10 or in settings now restores hands, held items, the default crosshair and vanilla FOV effects.
 - Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.
 - Shared shake settings remain available when lightning is enabled and explosions are off.
+- Added a translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
 
 ## [2.1.0-beta] - 2026-10-16
 

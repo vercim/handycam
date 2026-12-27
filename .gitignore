@@ -7,3 +7,4 @@ build/
 out/
 run/
 .run/
+/logs
