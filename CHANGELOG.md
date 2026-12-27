@@ -1,6 +1,7 @@
 ## [2.1.1] - 2026-12-26
 
 ### Config
+- Clarified camera tilt, lead and lag, and crosshair motion in Mouse & Crosshair. Sliders now show percentages, with 100% as the default.
 - Select a toggle in the sidebar to jump to its settings.
 - Removed redundant tooltips from repeated angle, strength, frequency and recovery sliders.
 - Turn on Disable Vanilla FOV Effects to suppress vanilla FOV changes such as sprinting and drawing a bow.

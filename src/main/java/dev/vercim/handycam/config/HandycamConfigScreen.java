@@ -15,6 +15,10 @@ public class HandycamConfigScreen {
 
     private static float denorm(int n, float def) { return n / 100f * def; }
 
+    private static Component percent(int value) {
+        return Component.translatable("handycam.config.percent", value);
+    }
+
     public static Screen create(Screen parent, Runnable saveCallback) {
         ConfigBuilder builder = ConfigBuilder.create()
             .setParentScreen(parent)
@@ -277,11 +281,22 @@ public class HandycamConfigScreen {
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.turn_sway"),
                 norm(cfg.turnSway, 0.096f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.turn_sway.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
             .setSaveConsumer(v -> cfg.turnSway = denorm(v, 0.096f))
             .build());
+
+        mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.max_turn_roll"),
+                norm(cfg.maxTurnRoll, 3.0f), 0, 200)
+            .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
+            .setTooltip(Component.translatable("handycam.config.max_turn_roll.tooltip"))
+            .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
+            .setSaveConsumer(v -> cfg.maxTurnRoll = denorm(v, 3.0f))
+            .build());
+
         mouse.addEntry(e.startEnumSelector(Component.translatable("handycam.config.sway_direction"),
                 HandycamConfig.SwayMode.class, cfg.cameraSwayMode)
             .setDefaultValue(HandycamConfig.SwayMode.LEAD)
@@ -293,17 +308,10 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.cameraSwayMode = v)
             .build());
 
-        mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.max_turn_roll"),
-                norm(cfg.maxTurnRoll, 3.0f), 0, 200)
-            .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.max_turn_roll.tooltip"))
-            .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
-            .setSaveConsumer(v -> cfg.maxTurnRoll = denorm(v, 3.0f))
-            .build());
-
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.yaw_sway"),
                 norm(cfg.swayYawLag, 0.08f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.yaw_sway.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
@@ -313,6 +321,7 @@ public class HandycamConfigScreen {
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.pitch_sway"),
                 norm(cfg.swayPitchLag, 0.14f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.pitch_sway.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
@@ -330,6 +339,7 @@ public class HandycamConfigScreen {
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.mouse_sway_scale"),
                 norm(cfg.mouseSwayScale, 0.3f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.mouse_sway_scale.tooltip"))
             .setDisplayRequirement(advancedCrosshair)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
@@ -339,6 +349,7 @@ public class HandycamConfigScreen {
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.crosshair_vertical_drift"),
                 norm(cfg.verticalDriftIntensity, 0.9f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.crosshair_vertical_drift.tooltip"))
             .setDisplayRequirement(advancedCrosshair)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
@@ -348,6 +359,7 @@ public class HandycamConfigScreen {
         mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.mouse_sway_smoothness"),
                 norm(cfg.mouseSwaySmoothing, 0.09f), 0, 200)
             .setDefaultValue(100)
+            .setTextGetter(HandycamConfigScreen::percent)
             .setTooltip(Component.translatable("handycam.config.mouse_sway_smoothness.tooltip"))
             .setDisplayRequirement(crosshairVisible)
             .setRequirement(Requirement.isTrue(crosshairDriftToggle::getValue))
