@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabric + NeoForge, Java 21, Mojang mappings, one shared source tree built with Stonecutter.
+Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabric, Forge and NeoForge, Java 17/21/25, Mojang mappings, one shared source tree built with Stonecutter.
 
 `AGENTS.md` is a symlink to this file.
 
@@ -14,7 +14,7 @@ Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabr
 
 ## Current state
 
-- Version `2.1.1` (`2.0.0-alpha` was the first Stonecutter release); last Architectury release is `1.3.2`.
+- Version in development is `2.2.0-alpha`. The last published release is `2.1.1` and the last Architectury release is `1.3.2`.
 - Targets, declared once in `settings.gradle.kts`: Minecraft 1.20.1 on Fabric and Forge; 1.21.1, 1.21.4, 1.21.10, 1.21.11, 26.1, 26.1.2, 26.2, and 26.3 each on Fabric and NeoForge (18 in all). Per-target Java, Minecraft range, loader and library versions live in `versions/<target>/gradle.properties`. The `archive/<version>` git tags keep the final Architectury-era ports (1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1, 26.2) as read-only history; inspect one with `git checkout archive/<version>` or `git show archive/<version>:<path>`. Never add new long-lived version branches.
 - `vcsVersion = 26.3-fabric` (the newest target): commit with `.sc_active_version` set to `26.3-fabric`. When a newer target is added, move `vcsVersion` to it.
 
@@ -28,7 +28,8 @@ Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabr
 
 ```
 src/main/java/dev/vercim/handycam/
-  HandycamMod.java                 — shared init (config dir + HandycamConfig.load)
+  HandycamMod.java                 — shared config and telemetry lifecycle
+  HandycamTelemetrySettings.java   — fields reported by the bundled Telemetrika client
   HandycamKeys.java                — the F10 toggle key (per-version key category) and its overlay message
   camera/
     CameraShakeSystem.java         — orchestrates all layers
@@ -97,7 +98,7 @@ Build scripts: `build.fabric.gradle.kts` (Loom via `loom-back-compat`: the remap
 
 **Update visual state variables (phase, blend, decay) in `compute()` with `dt`, not in `tick()`.**
 
-Config is loaded on client start via `HandycamMod.initClient(configDir)`. The effects toggle keybind is F10, registered separately per loader.
+Each loader calls `HandycamMod.initClient(configDir, loader, modVersion)` to load and migrate the config. The first client tick starts telemetry and client shutdown stops it. The effects toggle keybind is F10, registered separately per loader.
 
 ## Camera and mixin rules
 

@@ -1,3 +1,8 @@
+## [2.2.0-alpha] - 2026-12-27
+
+### Config
+- Added telemetry, enabled by default. Handycam sends a random installation ID, game and mod versions, the loader, config version, Global Intensity and experimental effect settings. Turn it off under General → Telemetry.
+
 ## [2.1.1] - 2026-12-27
 
 ### Config

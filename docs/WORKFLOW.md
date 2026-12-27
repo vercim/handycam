@@ -20,6 +20,7 @@ The matrix is declared once in [`settings.gradle.kts`](../settings.gradle.kts); 
 ## Requirements
 
 - JDK 25+ to launch Gradle (Fabric Loom 1.18 refuses to load on anything older); the toolchain that compiles each target (Java 17 for 1.20.1, 21 for 1.21.x, 25 for 26.x) is provisioned automatically. CI installs all three JDKs.
+- Gradle resolves `dev.vercim:telemetrika` at the version pinned in `gradle.properties` from the private `vercim/telemetrika` GitHub Packages registry. Set `githubPackagesUsername` and `githubPackagesPassword` in `~/.gradle/gradle.properties` using an account with package access and a classic token with `read:packages`. For a local library build, pass `-PtelemetrikaJar=/absolute/path/to/telemetrika-0.1.1.jar`. The build embeds the relocated library in every Handycam JAR, so players install Handycam and its usual mod dependencies.
 - Windows: PowerShell, use `.\gradlew.bat`.
 - macOS / Linux: use `./gradlew`; if it is not executable:
 
@@ -87,11 +88,48 @@ Select the active target (any target from the matrix; this rewrites the sources 
 ./gradlew :1.21.1-neoforge:build
 ```
 
+### Test telemetry locally
+
+Packaged JARs use the production receiver by default. To override it at build time, pass `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` or use `-PtelemetrikaEndpoint=` to disable delivery in the JAR. The JVM override and the in-game telemetry setting still apply.
+
+For a Gradle client, use Node.js 24 and run `npm ci` once in `telemetrika/worker`. With sibling checkouts and TLS files in `.gradle/telemetry-local/`, run these commands in separate terminals. Enable **General → Telemetry** in Handycam.
+
+1. From `telemetrika/worker`, run `npm run dev:https`. The [receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#run-handycam-locally) uses `loopback-key.pem` and `loopback.pem`. Configure PostHog in `.dev.vars`. If absent, the command loads `.env.production` when available. Events reach the configured project without the statistics marker.
+2. From Handycam, run `.\gradlew.bat runActiveClient` (Windows) or `./gradlew runActiveClient` (macOS/Linux).
+
+`runClient` and `runActiveClient` default to `https://127.0.0.1:8787/v1/snapshots`. Use `-Ptelemetry=false` to skip delivery or `-PtelemetryEndpoint=https://127.0.0.1:PORT/v1/snapshots` to override the endpoint. Gradle uses `.gradle/telemetry-local/game-cacerts` when present for this loopback address, otherwise the JVM truststore applies. An explicit `-PtelemetryTrustStore` must exist.
+
+The game starts even if the Worker is offline. When delivery is due, a failed connection triggers retries after 5 and then 30 minutes. After three failures delivery stops until restart. There is no production fallback. Plain `npm run dev` serves HTTP for curl checks.
+
+The Gradle shortcut sets the same JVM override as the packaged JAR test below. Both use `config/handycam-telemetry-test/telemetrika/` within the game profile. Switching between override URLs keeps that profile's UUID and seven-day timer.
+
+The game JVM must trust the receiver certificate. For a self-signed certificate, copy the game JDK's `lib/security/cacerts` to a local file and import the receiver certificate with `keytool -importcert -alias handycam-telemetry-loopback -file path/to/loopback.pem -keystore path/to/game-cacerts`. Add `-PtelemetryTrustStore=path/to/game-cacerts` to the Gradle command. Relative paths resolve from the repository root. When calling `gradlew.bat` from PowerShell, quote each complete `-Pname=value` argument, including `'-PtelemetryTrustStore=path/to/game-cacerts'`.
+
+If a valid snapshot returns HTTP `503` with `analytics_unavailable`, check the PostHog token and region in the local Worker configuration.
+
+For a specific target, replace `runActiveClient` with `:<target>:runClient`.
+
+To test an existing JAR against the local Worker with a self-signed certificate, add both JVM arguments to a clean launcher profile.
+
+```text
+-Dhandycam.telemetry.endpoint=https://127.0.0.1:8787/v1/snapshots
+-Djavax.net.ssl.trustStore="/absolute/path/to/game-cacerts"
+```
+
+Replace the truststore path with the absolute path to the `game-cacerts` file containing the local Worker's certificate. For a password-protected PKCS12 truststore, also add `-Djavax.net.ssl.trustStorePassword=changeit`, using the password of your local copy if it differs. The endpoint override uses `config/handycam-telemetry-test/telemetrika/` for the installation ID and delivery timestamps.
+
+To test the embedded endpoint, build with `-PtelemetrikaEndpoint=https://127.0.0.1:8787/v1/snapshots` and pass the truststore arguments above without the endpoint override. This uses `config/telemetrika/`.
+
+Search `logs/latest.log` for `Handycam telemetry`. Initialization identifies a local or remote receiver and whether the endpoint came from the JAR or a JVM override. An empty endpoint or disabled setting is logged once. Deferred deliveries and scheduled retries include the next check time in UTC. Initialization alone does not confirm delivery.
+
+In the enabled profile, wait at the main menu. In `logs/latest.log`, check for `Handycam telemetry snapshot collected` followed by `Handycam telemetry snapshot sent (HTTP 204)`. Telemetrika records `last_success` in its state file after delivery. Find `telemetrika_snapshot` in the PostHog project's event stream by the file's `installation_id`. Production charts filter for `authorized: true`, so the local event is visible in the event stream. Check the loader, versions, Global Intensity, experimental settings, and absence of `authorized`. Relaunch with that profile and check that a second snapshot is held until the seven-day interval expires. In a separate fresh profile, set `"telemetryEnabled": false` in `config/handycam.json` before launch and verify that no Telemetrika state directory is created.
+
 ### Tasks
 
 | Task | What it does |
 |---|---|
-| `runActiveClient` | Runs the client of the active target |
+| `runActiveClient` | Runs the active client with [local telemetry](#test-telemetry-locally) by default |
+| `verifyTelemetry` | Checks the final JAR for every target (or `:<target>:verifyTelemetry` for one). Runs during `build`. Verifies the configured endpoint, relocated SDK, integration and license and runs one shared SDK delivery test against a temporary loopback HTTPS server. Checks HTTP 204 and saved state without Minecraft, Wrangler or PostHog. |
 | `buildActive` | Builds the active target |
 | `buildAndCollect` | Builds every target and collects release JARs in `build/libs/` |
 | `:<target>:build` | Builds one target explicitly (useful when investigating loader integration) |
@@ -99,7 +137,7 @@ Select the active target (any target from the matrix; this rewrites the sources 
 
 Do not use `clean` routinely: it discards Gradle and Minecraft preparation work.
 
-Outputs: collected release JARs are in `build/libs/` (for example `handycam-2.1.0-beta+1.21.1-fabric.jar`); per-target output is in `versions/<target>/build/libs/`.
+Collected release JARs are in `build/libs/` (for example `handycam-2.2.0-alpha+1.21.1-fabric.jar`). Per-target output is in `versions/<target>/build/libs/`.
 
 Switch targets with the `Set active project to <target>` task: it updates `.sc_active_version` and rewrites the version- and loader-specific source blocks. Editing `.sc_active_version` by hand does not rewrite them (run the `Refresh active project` task afterwards), and a plain `gradlew :<target>:runClient` never does; the active target then compiles the stale sources. Commit with `26.3-fabric` active (the newest target and the configured `vcsVersion`; `Reset active project` restores it).
 
@@ -129,6 +167,8 @@ The build workflow (`.github/workflows/build.yml`) runs on pushes to `main` and 
 
 Documentation-only changes (including `docs/`, `README.md`, `CHANGELOG.md`) do not start it. CI builds every target and verifies one release JAR per target.
 
+Build and release workflows need read access to the Telemetrika package. If the workflow token lacks access, set the `PACKAGES_READ_USERNAME` Actions variable and the `PACKAGES_READ_TOKEN` Actions secret for a package reader. [GitHub Packages authentication](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-gradle-registry#authenticating-to-github-packages)
+
 A change is ready to merge when:
 
 - every target compiles and produces its release JAR;
@@ -144,6 +184,7 @@ IDE runs are not enough for loader or Mixin changes (1.3.2 shipped a JAR without
 - launch the NeoForge JAR with Cloth Config;
 - launch the Forge JAR with Cloth Config (the Forge build writes a `handycam.refmap.json`; only the packaged JAR proves it maps every target);
 - verify config loading and saving;
+- [verify local telemetry delivery](#test-telemetry-locally);
 - verify the F10 effects toggle;
 - verify first-person camera, crosshair compensation, and damage, bow, food, explosion, jump, and landing effects;
 - inspect both JARs if a Mixin works in development but not in the packaged mod.
@@ -163,9 +204,17 @@ Use a clean client profile each time.
 ## Release
 
 1. Update `mod_version` in `gradle.properties` and add its section to `CHANGELOG.md`.
-2. Run `clean buildAndCollect` (commands above for your OS).
-3. Validate each packaged JAR (see above).
-4. Create and push the matching `v<mod_version>` tag:
+2. Verify that the deployed [Telemetrika receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#deploy-the-handycam-production-receiver) accepts the `config_version` reported by Handycam. Starting with 2.2.0-alpha, the receiver accepts integer config versions from 5 onward. Update the receiver before shipping new telemetry fields. An unsupported version or field returns HTTP 400 and the client stops delivery for that session.
+3. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Local builds already use this production endpoint. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
+
+   ```powershell
+   .\gradlew.bat buildAndCollect
+   ```
+
+   ```bash
+   ./gradlew buildAndCollect
+   ```
+4. Create and push the matching `v<mod_version>` tag.
 
    ```bash
    git tag v<mod_version>
@@ -179,7 +228,7 @@ The tag workflow (`.github/workflows/release.yml`):
 
 - validates that the tag matches `mod_version` and that the changelog has a section for it;
 - rejects pre-release suffixes other than `-alpha` / `-beta` (they become alpha / beta releases on the platforms);
-- builds every target with `clean build` and requires exactly one release JAR per target;
+- builds every target with `clean build` and verifies that each release JAR includes the Telemetrika client, its license, and the configured production endpoint;
 - verifies the publishing variables and secrets exist, and refuses to overwrite an existing GitHub release;
 - publishes every target to Modrinth and CurseForge, then creates the GitHub release with the changelog section as notes;
 - posts the changelog to Discord through a webhook and pings the updates role (best effort: skipped when `DISCORD_WEBHOOK_URL` is unset, nobody is pinged when `DISCORD_ROLE_ID` is unset, and a failure does not fail the run).

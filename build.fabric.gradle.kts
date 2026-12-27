@@ -7,6 +7,8 @@ plugins {
     id("me.modmuss50.mod-publish-plugin")
 }
 
+apply(from = rootProject.file("gradle/telemetrika.gradle.kts"))
+
 val minecraftVersion = stonecutter.current.version
 val modVersion = project.property("mod_version") as String
 val publicModVersion = modVersion.substringBefore('-')
@@ -69,6 +71,10 @@ tasks.processResources {
 
 tasks.withType<JavaCompile>().configureEach {
     options.release = javaVersion
+}
+
+tasks.named("verifyTelemetry") {
+    inputs.file(loomx.modJar.flatMap { it.archiveFile })
 }
 
 tasks.register<Copy>("buildAndCollect") {
