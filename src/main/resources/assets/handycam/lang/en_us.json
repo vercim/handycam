@@ -1,4 +1,6 @@
 {
+  "modmenu.descriptionTranslation.handycam": "Cinematic camera shake for Minecraft",
+
   "key.categories.handycam": "Handycam",
   "key.category.handycam.handycam": "Handycam",
   "key.handycam.toggle_effects": "Toggle Effects",

@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Overall
+- Added a Russian translation of the Handycam description in Mod Menu on Fabric.
+
 ## [2.1.1] - 2026-12-26
 
 ### Config
