@@ -1,6 +1,7 @@
 ## [2.1.1] - 2026-12-26
 
 ### Config
+- Removed four redundant tooltips for eating, drinking, explosions and lightning. Experimental tooltips now start with “Experimental!” in English and “Эксперимент!” in Russian.
 - Clarified camera tilt, lead and lag, and crosshair motion in Mouse & Crosshair. Sliders now show percentages, with 100% as the default.
 - Select a toggle in the sidebar to jump to its settings.
 - Removed redundant tooltips from repeated angle, strength, frequency and recovery sliders.

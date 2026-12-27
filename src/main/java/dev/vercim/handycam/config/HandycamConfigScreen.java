@@ -378,7 +378,6 @@ public class HandycamConfigScreen {
         eat.addEntry(e.startIntSlider(Component.translatable("handycam.config.eat_intensity"),
                 norm(cfg.eatIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.eat_intensity.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(eatToggle::getValue))
             .setSaveConsumer(v -> cfg.eatIntensity = denorm(v, 1.5f))
@@ -387,7 +386,6 @@ public class HandycamConfigScreen {
         eat.addEntry(e.startIntSlider(Component.translatable("handycam.config.eat_sway_amount"),
                 norm(cfg.eatSwayAmount, 1.2f), 0, 200)
             .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.eat_sway_amount.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(Requirement.isTrue(eatToggle::getValue))
             .setSaveConsumer(v -> cfg.eatSwayAmount = denorm(v, 1.2f))
@@ -522,7 +520,6 @@ public class HandycamConfigScreen {
         explosion.addEntry(e.startIntSlider(Component.translatable("handycam.config.explosion_intensity"),
                 norm(cfg.explosionIntensity, 1.5f), 0, 200)
             .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.explosion_intensity.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(shockwaveEnabled)
             .setSaveConsumer(v -> cfg.explosionIntensity = denorm(v, 1.5f))
@@ -531,7 +528,6 @@ public class HandycamConfigScreen {
         explosion.addEntry(e.startIntSlider(Component.translatable("handycam.config.explosion_decay"),
                 norm(cfg.explosionDecay, 0.8f), 25, 300)
             .setDefaultValue(100)
-            .setTooltip(Component.translatable("handycam.config.explosion_decay.tooltip"))
             .setDisplayRequirement(advanced)
             .setRequirement(shockwaveEnabled)
             .setSaveConsumer(v -> cfg.explosionDecay = denorm(v, 0.8f))
