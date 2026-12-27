@@ -1,6 +1,7 @@
 ## [2.1.1] - 2026-12-26
 
 ### Config
+- Turn on Disable Vanilla FOV Effects to suppress vanilla FOV changes such as sprinting and drawing a bow.
 - Updated English and Russian setting names and tooltips to explain each effect on its own.
 - General now contains only Handycam Effects and Global Intensity. The other six settings moved to Advanced, directly below General.
 - Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.

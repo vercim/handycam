@@ -50,10 +50,10 @@ public class HandycamConfigScreen {
             .setTooltip(Component.translatable("handycam.config.enable_effects_third_person.tooltip"))
             .setSaveConsumer(v -> cfg.enableEffectsThirdPerson = v)
             .build());
-        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.enable_vanilla_fov"), cfg.enableVanillaFov)
-            .setDefaultValue(true)
-            .setTooltip(Component.translatable("handycam.config.enable_vanilla_fov.tooltip"))
-            .setSaveConsumer(v -> cfg.enableVanillaFov = v)
+        advancedCategory.addEntry(e.startBooleanToggle(Component.translatable("handycam.config.disable_vanilla_fov"), !cfg.enableVanillaFov)
+            .setDefaultValue(false)
+            .setTooltip(Component.translatable("handycam.config.disable_vanilla_fov.tooltip"))
+            .setSaveConsumer(v -> cfg.enableVanillaFov = !v)
             .build());
 
         var hideCrosshairToggle = e.startBooleanToggle(Component.translatable("handycam.config.hide_crosshair"), cfg.hideCrosshair)
