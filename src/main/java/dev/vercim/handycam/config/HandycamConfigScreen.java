@@ -286,15 +286,6 @@ public class HandycamConfigScreen {
             .setSaveConsumer(v -> cfg.turnSway = denorm(v, 0.096f))
             .build());
 
-        mouse.addEntry(e.startIntSlider(Component.translatable("handycam.config.max_turn_roll"),
-                norm(cfg.maxTurnRoll, 3.0f), 0, 200)
-            .setDefaultValue(100)
-            .setTextGetter(HandycamConfigScreen::percent)
-            .setTooltip(Component.translatable("handycam.config.max_turn_roll.tooltip"))
-            .setRequirement(Requirement.isTrue(cameraSwayToggle::getValue))
-            .setSaveConsumer(v -> cfg.maxTurnRoll = denorm(v, 3.0f))
-            .build());
-
         mouse.addEntry(e.startEnumSelector(Component.translatable("handycam.config.sway_direction"),
                 HandycamConfig.SwayMode.class, cfg.cameraSwayMode)
             .setDefaultValue(HandycamConfig.SwayMode.LEAD)

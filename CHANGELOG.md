@@ -1,6 +1,7 @@
 ## [Unreleased]
 
 ### Overall
+- Moved the turn tilt limit to `maxTurnRoll` in `handycam.json`. Existing values are preserved.
 - Added a Russian translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
 
 ## [2.1.1] - 2026-12-26

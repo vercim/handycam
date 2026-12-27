@@ -84,8 +84,6 @@
   "handycam.config.sway_direction.tooltip": "The view turns past your aim or trails behind.",
   "handycam.config.sway_mode.lead": "Lead",
   "handycam.config.sway_mode.lag": "Lag",
-  "handycam.config.max_turn_roll": "Horizon Tilt Limit",
-  "handycam.config.max_turn_roll.tooltip": "Limits tilt on fast turns. At 0%, turns add no tilt.",
   "handycam.config.yaw_sway": "Horizontal Lead or Lag",
   "handycam.config.yaw_sway.tooltip": "Sets how far the view leads or lags on turns.",
   "handycam.config.pitch_sway": "Vertical Lead or Lag",
