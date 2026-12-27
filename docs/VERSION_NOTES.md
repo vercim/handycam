@@ -73,7 +73,7 @@ For each new version, after adding the target:
 - Explosion packet accessors and `LightningBolt` tick hook still match the mixins.
 - Express differences with narrow Stonecutter conditions, not copied files.
 - Mixin config registered for both loaders in the packaged JAR.
-- Test first/second/third-person camera, damage shake, bow and crossbow recoil, creative-flight fade-out, FOV override (`enableVanillaFov = false`), crosshair offset (mouse lead and bow draw shrink).
+- Test first-person and both detached third-person views (they share one effects toggle), damage shake, bow and crossbow recoil, creative-flight fade-out, FOV override (`enableVanillaFov = false` while effects are enabled), crosshair offset (mouse lead and bow draw shrink).
 - Add the target to CI artifact validation (it counts targets automatically) and to the release acceptance matrix.
 - Fill this file's entry for the version; add a `CHANGELOG.md` line under `Compatibility`.
 
@@ -189,7 +189,7 @@ NeoForge metadata pins Minecraft to `[26.1,26.1.1)` and Cloth Config to `[26.1,)
 #### API differences (vs. 1.21.11)
 | Area | 1.21.11 | 26.1 | Where / condition |
 |---|---|---|---|
-| Camera hook | `Camera.setup(Level, Entity, boolean, boolean, float)` at `TAIL` | `Camera.update(DeltaTracker)` at `TAIL`; entity via `entity()`, perspective via `isDetached()` and `CameraType.isMirrored()`, partial tick via `getCameraEntityPartialTicks(DeltaTracker)` | `mixin/CameraMixin.java`, `//? if >=26.1` |
+| Camera hook | `Camera.setup(Level, Entity, boolean, boolean, float)` at `TAIL` | `Camera.update(DeltaTracker)` at `TAIL`; entity via `entity()`, first-person versus any detached view via `isDetached()`, partial tick via `getCameraEntityPartialTicks(DeltaTracker)` | `mixin/CameraMixin.java`, `//? if >=26.1` |
 | Applying the shake | mutate `Camera.rotation` in place | the view-rotation matrix is cached (`matrixPropertiesDirty`) and `forwards` / `up` / `left` derive from yaw/pitch: call `setRotation(yRot + yaw, xRot - pitch)` (it invalidates the cache and refreshes the vectors), then add the roll to the quaternion | `mixin/CameraMixin.java`, `mixin/CameraAccessor.java` |
 | FOV pipeline | `GameRenderer.getFov(Camera, float, boolean)`, `getProjectionMatrix(float)` | moved into `Camera`: `calculateFov(float)` → `modifyFovBasedOnDeathOrFluid(float, float)` (same `isDeadOrDying()` and `Mth.lerp(FFF)F` calls, single `lerp`), world projection through `setupPerspective(zNear, zFar, fov, width, height)`; the hand has its own `calculateHudFov` | `mixin/GameRendererMixin.java` (targets `Camera` from 26.1) |
 | Crosshair | `Gui.renderCrosshair(GuiGraphics, DeltaTracker)` | `Gui.extractCrosshair(GuiGraphicsExtractor, DeltaTracker)` | `mixin/GuiMixin.java`, `//? if >=26.1` |
@@ -370,8 +370,8 @@ NeoForge metadata also pins Minecraft to `[1.21.1,1.21.2)` and Cloth Config to `
 | `Camera.setup()` | `(BlockGetter, Entity, boolean detached, boolean thirdPersonReverse, float partialTick)`; injected at `TAIL`. `detached` separates first-person; `thirdPersonReverse` separates back vs. front third-person |
 | `Camera` fields | `xRot`, `yRot` (degrees), `rotation` (`org.joml.Quaternionf`, mutate in place) via `@Accessor` |
 | `Camera.move()` | `move(float distanceOffset, float verticalOffset, float horizontalOffset)` via `@Invoker`; never write `Camera.position` directly |
-| `GameRenderer.getFov()` | `(Camera, float, boolean)`; return type `double` → `CallbackInfoReturnable<Double>`; injected at `HEAD` only. `enableVanillaFov = false` redirects `LivingEntity.isDeadOrDying()` and `Mth.lerp(DDD)D` (underwater) inside it; do not override its return value, that kills the spyglass and Zoomify (`@ModifyReturnValue` at `RETURN`) |
-| `AbstractClientPlayer.getFieldOfViewModifier()` | `()F`, injected at `RETURN`, cancellable; vanilla returns `0.1` for the first-person spyglass (`isScoping()`), otherwise the sprint/speed/bow/flying product. With `enableVanillaFov = false` the mixin replaces the result with `1` unless the spyglass is active |
+| `GameRenderer.getFov()` | `(Camera, float, boolean)`; return type `double` → `CallbackInfoReturnable<Double>`; injected at `HEAD` only. With effects enabled and `enableVanillaFov = false`, redirects `LivingEntity.isDeadOrDying()` and `Mth.lerp(DDD)D` (underwater) inside it; do not override its return value, that kills the spyglass and Zoomify (`@ModifyReturnValue` at `RETURN`) |
+| `AbstractClientPlayer.getFieldOfViewModifier()` | `()F`, injected at `RETURN`, cancellable; vanilla returns `0.1` for the first-person spyglass (`isScoping()`), otherwise the sprint/speed/bow/flying product. With effects enabled and `enableVanillaFov = false` the mixin replaces the result with `1` unless the spyglass is active |
 | `GameRenderer.getProjectionMatrix()` | `(double fov)` → `Matrix4f`; injected at `HEAD` to read the final world FOV (spyglass and zoom mods already applied), paired with a `getFov` `HEAD` hook that flags the `useFov == true` call |
 | `Gui.renderCrosshair()` | `(GuiGraphics, DeltaTracker)`; `GuiGraphics.pose()` is a `PoseStack` (`pushPose()` / `popPose()`, 3D `translate` / `scale`) |
 | Explosions | `ClientPacketListener.handleExplosion(ClientboundExplodePacket)`; coordinates via `getX()`, `getY()`, `getZ()` |

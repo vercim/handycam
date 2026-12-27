@@ -23,7 +23,7 @@
 - Crosshair drift and bow crosshair shrink settings are hidden while Hide Crosshair is on.
 - Shared explosion shake settings remain available when lightning is enabled and explosions are off.
 - Fixed empty settings tooltips on Forge 1.20.1.
-- Added a translation of the Handycam description in Fabric's Mod Menu and the Forge and NeoForge mod lists.
+- Added a translation of the mod description in ModMenu and the Forge and NeoForge mod lists.
 
 ## [2.1.0-beta] - 2026-10-16
 
