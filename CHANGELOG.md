@@ -1,8 +1,8 @@
 ## [2.1.1] - 2026-12-26
 
 ### Config
-- Clarified setting names and shortened tooltips in English and Russian.
-- General now contains only Effects Enabled and Global Intensity. The other six settings moved to Advanced, directly below General.
+- Updated English and Russian setting names and tooltips to explain each effect on its own.
+- General now contains only Handycam Effects and Global Intensity. The other six settings moved to Advanced, directly below General.
 - Replaced the beta labels on experimental settings with [E] and marked their tooltips as experimental.
 - Added Hide Hands under General to hide both hands and held items in first person.
 - Combined front and rear camera effects into one toggle. It starts enabled if either view previously had effects enabled.
