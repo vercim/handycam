@@ -204,7 +204,7 @@ Use a clean client profile each time.
 ## Release
 
 1. Update `mod_version` in `gradle.properties` and add its section to `CHANGELOG.md`.
-2. Verify that the deployed [Telemetrika receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#deploy-the-handycam-production-receiver) accepts the `config_version` reported by Handycam. For 2.2.0-alpha the receiver must accept version 5 alongside version 4. An unsupported version returns HTTP 400 and the client stops delivery for that session.
+2. Verify that the deployed [Telemetrika receiver](https://github.com/vercim/telemetrika/blob/main/worker/README.md#deploy-the-handycam-production-receiver) accepts the `config_version` reported by Handycam. Starting with 2.2.0-alpha, the receiver accepts integer config versions from 5 onward. Update the receiver before shipping new telemetry fields. An unsupported version or field returns HTTP 400 and the client stops delivery for that session.
 3. Set the `PRODUCTION_TELEMETRY_ENDPOINT` Actions secret to `https://telemetrika-receiver.vercim.workers.dev/v1/snapshots`. Local builds already use this production endpoint. Use the local JVM override for test runs of those JARs. [Test telemetry locally](#test-telemetry-locally)
 
    ```powershell
