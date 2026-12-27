@@ -84,6 +84,8 @@
   "handycam.config.sway_direction.tooltip": "Камера опережает движение мыши или отстаёт.",
   "handycam.config.sway_mode.lead": "Опережение",
   "handycam.config.sway_mode.lag": "Отставание",
+  "handycam.config.max_turn_roll": "Максимальный крен при повороте",
+  "handycam.config.max_turn_roll.tooltip": "При 0% повороты не наклоняют горизонт.",
   "handycam.config.yaw_sway": "Инерция камеры по горизонтали",
   "handycam.config.yaw_sway.tooltip": "Задаёт отклонение при повороте влево или вправо.",
   "handycam.config.pitch_sway": "Инерция камеры по вертикали",
