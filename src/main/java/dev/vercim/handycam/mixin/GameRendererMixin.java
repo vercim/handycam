@@ -63,11 +63,14 @@ public abstract class GameRendererMixin {
     // enableVanillaFov = false drops the vanilla FOV effects one by one instead of overriding the result, so
     // the spyglass and zoom mods (which change the result) keep working. Sprint/speed/bow is cut in
     // AbstractClientPlayerMixin.
-    // NeoForge moves the body of modifyFovBasedOnDeathOrFluid(FF)F into a (FFZ)F overload (for its FOV event).
-    //? if >=26.1 {
+    //? if >=26.4 {
+    @Redirect(method = "modifyFovBasedOnDeathOrFluid(FF)F",
+              at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isDeadOrDying()Z"))
+    //?} else if >=26.1 {
+    /*// NeoForge through 26.3 moves the FOV effect body into the overload that fires its FOV event.
     @Redirect(method = {"modifyFovBasedOnDeathOrFluid(FF)F", "modifyFovBasedOnDeathOrFluid(FFZ)F"},
               at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isDeadOrDying()Z"))
-    //?} else {
+    *///?} else {
     /*@Redirect(method = "getFov",
               at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isDeadOrDying()Z"))
     *///?}
@@ -75,19 +78,21 @@ public abstract class GameRendererMixin {
         return !handycam$stripVanillaFov() && entity.isDeadOrDying();
     }
 
-    //? if >=26.1 {
-    @Redirect(method = {"modifyFovBasedOnDeathOrFluid(FF)F", "modifyFovBasedOnDeathOrFluid(FFZ)F"},
+    //? if >=26.4 {
+    @Redirect(method = "modifyFovBasedOnDeathOrFluid(FF)F",
+              at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(FFF)F", ordinal = 1))
+    //?} else if >=26.1 {
+    /*@Redirect(method = {"modifyFovBasedOnDeathOrFluid(FF)F", "modifyFovBasedOnDeathOrFluid(FFZ)F"},
               at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(FFF)F"))
-    private float handycam$skipFluidFov(float delta, float start, float end) {
-        return handycam$stripVanillaFov() ? 1.0f : Mth.lerp(delta, start, end);
-    }
-    //?} else if >=1.21.4 {
+    *///?} else if >=1.21.4 {
     /*@Redirect(method = "getFov",
               at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(FFF)F", ordinal = 1))
+    *///?}
+    //? if >=1.21.4 {
     private float handycam$skipFluidFov(float delta, float start, float end) {
         return handycam$stripVanillaFov() ? 1.0f : Mth.lerp(delta, start, end);
     }
-    *///?} else {
+    //?} else {
     /*@Redirect(method = "getFov",
               at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;lerp(DDD)D"))
     private double handycam$skipFluidFov(double delta, double start, double end) {
