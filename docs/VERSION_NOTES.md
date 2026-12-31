@@ -81,6 +81,74 @@ Likely trouble spots, in order: `Camera`, `Gui`, `GameRenderer` mixins; then `Pl
 
 ## Target entries
 
+### MC 26.4.1 — Fabric / NeoForge
+
+Targets: `26.4.1-fabric`, `26.4.1-neoforge` · first mod version: 2.2.1-beta · date: 2026-12-31
+
+#### Dependencies
+
+```properties
+java_version=25
+mixin_compatibility_level=JAVA_21
+fabric_loader_version=0.20.1
+fabric_loader_min_version=0.20.1
+fabric_api_version=0.170.1+26.4.1
+cloth_config_version=26.4.173
+modmenu_version=22.0.0
+neoforge_version=26.4.1.8-beta
+neoforge_loader_version_range=[4,)
+minecraft_version_range=[26.4.1,26.4.2)
+cloth_config_version_range=[26.4,)
+neoforge_icon_file_key=iconFile
+neoforge_icon_blur_key=iconBlur
+```
+
+#### API differences
+
+Uses the same crosshair hooks as 26.4. Each packaged JAR declares its Minecraft version separately.
+
+#### Verified
+
+- 2026-12-31, mod 2.2.1-beta: tested both packaged JARs in clean Fabric and NeoForge client profiles. Joined a singleplayer world, measured camera motion before and after the F10 toggle, and checked that F10 saves its state. Captured the hand and crosshair hidden and restored, and opened the Cloth Config screen. Both JARs register the Mixin config and contain only their own loader classes.
+
+### MC 26.4 — Fabric / NeoForge
+
+Targets: `26.4-fabric`, `26.4-neoforge` · first mod version: 2.2.1-beta · date: 2026-12-31
+
+#### Dependencies
+
+```properties
+java_version=25
+mixin_compatibility_level=JAVA_21
+fabric_loader_version=0.20.1
+fabric_loader_min_version=0.20.1
+fabric_api_version=0.169.4+26.4
+cloth_config_version=26.4.173
+modmenu_version=22.0.0
+neoforge_version=26.4.0.34-beta
+neoforge_loader_version_range=[4,)
+minecraft_version_range=[26.4,26.4.1)
+cloth_config_version_range=[26.4,)
+neoforge_icon_file_key=iconFile
+neoforge_icon_blur_key=iconBlur
+```
+
+#### API differences
+
+`Hud.extractCrosshair(GuiGraphicsExtractor)` drops the `DeltaTracker` parameter. Both callbacks in `mixin/GuiMixin.java` use the new descriptor under `//? if >=26.4`.
+
+`Camera.modifyFovBasedOnDeathOrFluid(FF)F` now interpolates the death multiplier before the fluid multiplier. `mixin/GameRendererMixin.java` targets the second `Mth.lerp(FFF)F` call for fluid on 26.4 and later. NeoForge adds its FOV event to the same method on 26.4.
+
+Minecraft removes `Mth.clamp(float, float, float)`. `MouseLeadLayer` keeps the ±20° limit with Java 17-compatible `Math.min` and `Math.max` on all targets.
+
+#### Quirks
+
+- Minecraft ships LWJGL `3.4.3-mojang`. Loom 1.18.4 throws a `NumberFormatException` on this suffix. Loom 1.19.7 supports it with the existing Gradle 9.8.1 wrapper.
+
+#### Verified
+
+- 2026-12-31, mod 2.2.1-beta: tested both packaged JARs in clean Fabric and NeoForge client profiles. Joined a singleplayer world, measured camera motion before and after the F10 toggle, and checked that F10 saves its state. Captured the hand and crosshair hidden and restored, and opened the Cloth Config screen. Both JARs register the Mixin config and contain only their own loader classes.
+
 ### MC 26.3 — Fabric / NeoForge
 
 Targets: `26.3-fabric`, `26.3-neoforge` · first mod version: 2.1.0-beta · date: 2026-10-15

@@ -1,3 +1,8 @@
+## [2.2.1-beta] - 2026-12-31
+
+### Compatibility
+- Added Minecraft 26.4 and 26.4.1 support for Fabric and NeoForge.
+
 ## [2.2.0-alpha] - 2026-12-27
 
 ### Config

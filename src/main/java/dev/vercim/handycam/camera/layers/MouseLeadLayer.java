@@ -32,8 +32,8 @@ public class MouseLeadLayer implements ShakeLayer {
         } else {
             // Keep the existing sensitivity in degrees per tick at any frame rate.
             float scale = 0.05f / dt;
-            frameYaw = Mth.clamp(Mth.wrapDegrees(yaw - previousYaw) * scale, -20f, 20f);
-            framePitch = Mth.clamp((pitch - previousPitch) * scale, -20f, 20f);
+            frameYaw = Math.max(-20f, Math.min(20f, Mth.wrapDegrees(yaw - previousYaw) * scale));
+            framePitch = Math.max(-20f, Math.min(20f, (pitch - previousPitch) * scale));
         }
         previousYaw = yaw;
         previousPitch = pitch;

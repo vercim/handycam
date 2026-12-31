@@ -3,9 +3,9 @@ package dev.vercim.handycam.mixin;
 import dev.vercim.handycam.camera.CrosshairSwaySystem;
 import dev.vercim.handycam.config.HandycamConfig;
 import net.minecraft.client.CameraType;
-//? if >=1.21 {
-import net.minecraft.client.DeltaTracker;
-//?}
+//? if >=1.21 && <26.4 {
+/*import net.minecraft.client.DeltaTracker;
+*///?}
 import net.minecraft.client.Minecraft;
 //? if >=26.2 {
 import net.minecraft.client.gui.Hud;
@@ -34,10 +34,13 @@ public abstract class GuiMixin {
     // True while the transform pushed at HEAD waits for its TAIL pop.
     @Unique private boolean handycam$pushed = false;
 
-    //? if >=26.1 {
-    @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
+    //? if >=26.4 {
+    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"), cancellable = true)
+    private void handycam$crosshairPush(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //?} else if >=26.1 {
+    /*@Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("HEAD"), cancellable = true)
     private void handycam$crosshairPush(GuiGraphicsExtractor graphics, DeltaTracker tracker, CallbackInfo ci) {
-    //?} else if >=1.21 {
+    *///?} else if >=1.21 {
     /*@Inject(method = "renderCrosshair", at = @At("HEAD"), cancellable = true)
     private void handycam$crosshairPush(GuiGraphics graphics, DeltaTracker tracker, CallbackInfo ci) {
     *///?} else {
@@ -90,10 +93,13 @@ public abstract class GuiMixin {
         handycam$pushed = true;
     }
 
-    //? if >=26.1 {
-    @Inject(method = "extractCrosshair", at = @At("TAIL"))
+    //? if >=26.4 {
+    @Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("TAIL"))
+    private void handycam$crosshairPop(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+    //?} else if >=26.1 {
+    /*@Inject(method = "extractCrosshair(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V", at = @At("TAIL"))
     private void handycam$crosshairPop(GuiGraphicsExtractor graphics, DeltaTracker tracker, CallbackInfo ci) {
-    //?} else if >=1.21 {
+    *///?} else if >=1.21 {
     /*@Inject(method = "renderCrosshair", at = @At("TAIL"))
     private void handycam$crosshairPop(GuiGraphics graphics, DeltaTracker tracker, CallbackInfo ci) {
     *///?} else {

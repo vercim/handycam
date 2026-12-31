@@ -14,9 +14,9 @@ Handycam — client-side Minecraft mod, procedural handheld-camera effects. Fabr
 
 ## Current state
 
-- Version in development is `2.2.0-alpha`. The last published release is `2.1.1` and the last Architectury release is `1.3.2`.
-- Targets, declared once in `settings.gradle.kts`: Minecraft 1.20.1 on Fabric and Forge; 1.21.1, 1.21.4, 1.21.10, 1.21.11, 26.1, 26.1.2, 26.2, and 26.3 each on Fabric and NeoForge (18 in all). Per-target Java, Minecraft range, loader and library versions live in `versions/<target>/gradle.properties`. The `archive/<version>` git tags keep the final Architectury-era ports (1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1, 26.2) as read-only history; inspect one with `git checkout archive/<version>` or `git show archive/<version>:<path>`. Never add new long-lived version branches.
-- `vcsVersion = 26.3-fabric` (the newest target): commit with `.sc_active_version` set to `26.3-fabric`. When a newer target is added, move `vcsVersion` to it.
+- Version in development is `2.2.1-beta`. The last stable release is `2.1.1` and the last Architectury release is `1.3.2`.
+- Targets, declared once in `settings.gradle.kts`: Minecraft 1.20.1 on Fabric and Forge; 1.21.1, 1.21.4, 1.21.10, 1.21.11, 26.1, 26.1.2, 26.2, 26.3, 26.4, and 26.4.1 each on Fabric and NeoForge (22 in all). Per-target Java, Minecraft range, loader and library versions live in `versions/<target>/gradle.properties`. The `archive/<version>` git tags keep the final Architectury-era ports (1.20.1, 1.21.1, 1.21.10, 1.21.11, 26.1, 26.2) as read-only history; inspect one with `git checkout archive/<version>` or `git show archive/<version>:<path>`. Never add new long-lived version branches.
+- `vcsVersion = 26.4.1-fabric` (the newest target): commit with `.sc_active_version` set to `26.4.1-fabric`. When a newer target is added, move `vcsVersion` to it.
 
 ## Rules that must not be forgotten
 

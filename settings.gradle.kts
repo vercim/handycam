@@ -12,7 +12,7 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
     id("dev.kikugie.stonecutter") version "0.9.8"
-    id("dev.kikugie.loom-back-compat") version "0.4.3" apply false
+    id("dev.kikugie.loom-back-compat") version "0.4.4" apply false
     id("net.neoforged.moddev") version "2.0.148" apply false
     id("net.neoforged.moddev.legacyforge") version "2.0.148" apply false
     id("me.modmuss50.mod-publish-plugin") version "2.2.1" apply false
@@ -31,10 +31,12 @@ stonecutter {
             "26.1.2" to listOf("fabric", "neoforge"),
             "26.2" to listOf("fabric", "neoforge"),
             "26.3" to listOf("fabric", "neoforge"),
+            "26.4" to listOf("fabric", "neoforge"),
+            "26.4.1" to listOf("fabric", "neoforge"),
         )
         targets.forEach { (minecraft, loaders) ->
             loaders.forEach { loader -> version("$minecraft-$loader", minecraft).buildscript = "build.$loader.gradle.kts" }
         }
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4.1-fabric"
     }
 }
