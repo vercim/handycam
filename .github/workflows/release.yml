@@ -15,8 +15,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify-main:
+    name: Verify release tag points to main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+
+      - name: Compare release commit with main
+        shell: bash
+        run: |
+          main_commit=$(git rev-parse HEAD)
+          if [[ "$GITHUB_SHA" != "$main_commit" ]]; then
+            echo "::error::Release tag $GITHUB_REF_NAME points to $GITHUB_SHA. Publication requires the current main commit $main_commit."
+            exit 1
+          fi
+
   publish:
     name: Build and publish all supported targets
+    needs: verify-main
     runs-on: ubuntu-latest
     env:
       ORG_GRADLE_PROJECT_githubPackagesUsername: ${{ vars.PACKAGES_READ_USERNAME || github.actor }}

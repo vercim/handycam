@@ -214,10 +214,11 @@ Use a clean client profile each time.
    ```bash
    ./gradlew buildAndCollect
    ```
-4. Create and push the matching `v<mod_version>` tag.
+4. Merge the release changes into `main`, then tag the latest commit on `origin/main` and push the tag.
 
    ```bash
-   git tag v<mod_version>
+   git fetch origin main
+   git tag v<mod_version> origin/main
    ```
 
    ```bash
@@ -226,6 +227,7 @@ Use a clean client profile each time.
 
 The tag workflow (`.github/workflows/release.yml`):
 
+- blocks the publish job unless the tagged commit matches the tip of `main` when the check runs. If `main` advances before the check, the older tag fails;
 - validates that the tag matches `mod_version` and that the changelog has a section for it;
 - rejects pre-release suffixes other than `-alpha` / `-beta` (they become alpha / beta releases on the platforms);
 - builds every target with `clean build` and verifies that each release JAR includes the Telemetrika client, its license, and the configured production endpoint;
