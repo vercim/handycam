@@ -48,7 +48,13 @@ public abstract class GuiMixin {
     private void handycam$crosshairPush(GuiGraphics graphics, CallbackInfo ci) {
     *///?}
         handycam$pushed = false;
-        if (Minecraft.getInstance().options.getCameraType() != CameraType.FIRST_PERSON) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.getCameraType() != CameraType.FIRST_PERSON || !mc.mouseHandler.isMouseGrabbed()) return;
+        //? if >=26.2 {
+        if (mc.gui.screen() != null || mc.gui.overlay() != null) return;
+        //?} else {
+        /*if (mc.screen != null || mc.getOverlay() != null) return;
+        *///?}
 
         HandycamConfig cfg = HandycamConfig.get();
         if (!cfg.effectsEnabled) return;
@@ -69,7 +75,6 @@ public abstract class GuiMixin {
         boolean hasScale     = scale < 0.9999f;
         if (!hasTranslate && !hasScale) return;
 
-        Minecraft mc = Minecraft.getInstance();
         float cx = mc.getWindow().getGuiScaledWidth()  / 2f;
         float cy = mc.getWindow().getGuiScaledHeight() / 2f;
 
