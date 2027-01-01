@@ -1,3 +1,8 @@
+## [2.2.2-beta] - 2027-01-01
+
+### Fixes
+- Hide Crosshair now hides the crosshair and attack indicator only during gameplay. The mouse pointer stays available in menus, settings and inventory.
+
 ## [2.2.1-beta] - 2026-12-31
 
 ### Compatibility
